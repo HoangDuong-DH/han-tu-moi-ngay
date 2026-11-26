@@ -98,7 +98,14 @@
  add('舒服','Tính từ nói cảm giác dễ chịu/thoải mái. 不舒服 còn là cách nói thấy trong người không khỏe.','舒服 là từ hai chữ thường đọc nhẹ âm sau. Trong 舒舒服服, dạng lặp có thể diễn tả trạng thái/cách thức rõ hơn, nhưng không áp kiểu lặp này cho mọi tính từ.','我不舒服 có thể báo không khỏe; 我不高兴 là không vui. Thân thể khó chịu và cảm xúc buồn/bực cần hỏi thêm ngữ cảnh.','舒 gợi thư trong thư thái; 服 ở đây không dịch thành trang phục riêng lẻ.', ['这张床很舒服。','Zhè zhāng chuáng hěn shūfu.','Chiếc giường này rất dễ chịu.'],['我今天有点儿不舒服。','Wǒ jīntiān yǒudiǎnr bù shūfu.','Hôm nay tôi hơi khó chịu trong người.']);
  const byKey=new Map(rows.map(r=>[r.han,r]));
  const book=['Giáo trình đối chiếu · 新HSK教程2','https://heep.fltrp.com/contents/475469828451340288'];
- for(const u of window.HAN_HSK2.units)for(const w of u.words){const r=byKey.get(u.id+':'+w.han)||byKey.get(w.han);if(!r)throw Error('Missing authored study: '+u.id+':'+w.han);const s={...r,han:w.han,lesson:u.id,key:w.key,links:[book],article:w.han==='地'||w.han==='过'?'neutral-tone':''};w.study=s;w.context=r.examples[0][0];w.contextPy=r.examples[0][1];w.contextVn=r.examples[0][2];w.sourceContext=r.examples[0][0];
+ for(const u of window.HAN_HSK2.units)for(const w of u.words){
+  const key=u.id+':'+w.han;
+  if(w.study){
+   const row={...w.study,han:w.han,lesson:u.id};
+   rows.push(row);
+   byKey.set(key,row);
+  }
+  const r=byKey.get(key)||byKey.get(w.han);if(!r)throw Error('Missing authored study: '+key);const s={...r,han:w.han,lesson:u.id,key:w.key,links:[book],article:w.han==='地'||w.han==='过'?'neutral-tone':''};w.study=s;w.context=r.examples[0][0];w.contextPy=r.examples[0][1];w.contextVn=r.examples[0][2];w.sourceContext=r.examples[0][0];
   const entry=window.HAN_DATA.words.find(x=>x.id===w.catalogId);entry.usageStudies??=[];entry.usageStudies.push(s);entry.studyExamples??=[];for(const ex of r.examples)if(!entry.studyExamples.some(e=>e[0]===ex[0]))entry.studyExamples.push(ex);
   if(!window.HAN_STUDIES.has(w.han))window.HAN_STUDIES.set(w.han,{lead:r.usage,body:[r.formation,r.contrast,r.bridge],links:[book],article:s.article});
  }

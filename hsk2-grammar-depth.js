@@ -61,8 +61,44 @@
   'Không thêm 地 sau mọi trạng ngữ: 明天去 và 在家学习 dùng thời gian/nơi chốn trực tiếp. 地 còn đọc dì trong 地图, vì đó là từ/chức năng khác.',
   ['她高兴地打开了礼物。','Tā gāoxìng de dǎkāi le lǐwù.','Cô ấy vui vẻ mở quà.'],['这是她昨天买的礼物。','Zhè shì tā zuótiān mǎi de lǐwù.','Đây là món quà cô ấy mua hôm qua.'],
   'Cùng nói về món quà: tại sao 高兴地打开 dùng 地, còn 昨天买的礼物 dùng 的?','Một phần tả cách mở; phần kia xác định món quà nào',['Một phần tả cách mở; phần kia xác định món quà nào','Vì 地 luôn dùng cho quá khứ','Vì 的 chỉ dùng cho người','Vì hai chữ viết tùy ý'],'打开 là động từ trung tâm của khối thứ nhất; 礼物 là danh từ trung tâm khối thứ hai. Chọn chữ dựa vào quan hệ, không chỉ dựa vào tiếng de.');
+ add('7:1','Bạn muốn nói vừa có mốc nào thì một việc xảy ra ngay, hoặc lần nào có mốc ấy cũng có việc tiếp theo.',
+  'Trong 一下课就去操场, cả 下课 nằm sau 一 và là mốc. 就 hướng tới 去操场. Không có lượng từ đi sau 一, vì 一 ở đây kết nối hai việc. Câu có thể kể một buổi đã qua hoặc một thói quen lặp.',
+  'Câu 一有时间就运动 nói hễ có giờ rảnh là tập. Đọc 一 thành “một lần” dễ bỏ mất tính lặp. Muốn chỉ xếp thứ tự thì 先…再… sẽ trung tính hơn.',
+  ['我一放下书包就去洗手。','Wǒ yí fàngxià shūbāo jiù qù xǐshǒu.','Vừa đặt cặp xuống là tôi đi rửa tay.'],
+  ['她一有空就给奶奶打电话。','Tā yì yǒu kòng jiù gěi nǎinai dǎ diànhuà.','Hễ có giờ rảnh là cô ấy gọi cho bà nội.'],
+  'Trong 她一有空就给奶奶打电话, điều nào là mốc cho cuộc gọi?','Cô ấy có giờ rảnh',['Cô ấy có giờ rảnh','Bà nội gọi trước','Cô ấy vừa mua điện thoại','Cô ấy đến nhà bà'],'一 đặt trước 有空, lấy lúc rảnh làm điều kiện. 就 nối cuộc gọi vào mốc ấy. 给奶奶 nêu người nhận cuộc gọi.');
+ add('7:2','Bạn đã đặt việc chạy, đọc hoặc nói vào câu và muốn nhận xét việc đó diễn ra như thế nào.',
+  'Trong 跑得不快, 得 mở phần 不快 phía sau. Người nói đánh giá tốc độ và vẫn nói đến việc chạy. Nếu đưa 不 lên trước 跑, bạn chuyển sang phủ định việc chạy.',
+  '地 trong 慢慢地跑 đứng trước hành động, tả cách chạy. 得 trong 跑得很慢 đứng sau hành động, mở lời đánh giá. Chọn chữ bằng quan hệ giữa hai phần.',
+  ['他写得不慢。','Tā xiě de bú màn.','Bạn ấy viết không chậm.'],
+  ['弟弟今天睡得怎么样？','Dìdi jīntiān shuì de zěnmeyàng?','Hôm nay em trai ngủ thế nào?'],
+  'Câu nào xác nhận có nói, đồng thời cho biết người nói dùng tốc độ chậm?','她说得很慢。',['她说得很慢。','她没有说。','她不想说。','她想说得慢一点儿。'],'Phần 很慢 nằm sau 得 và nhận xét cách cô ấy nói. 没有说 phủ định sự việc, còn 想 nói về mong muốn.');
+ add('7:3','Bạn muốn giữ rõ môn chơi hoặc nội dung nói, rồi thêm một nhận xét về động tác.',
+  'Trong 打篮球打得很熟练, 打篮球 nêu hoạt động. Lần 打 thứ hai là chỗ gắn 得很熟练. Nếu đưa 篮球 lên trước, vẫn giữ 打 ngay trước 得. Hai cách giúp người nghe biết rõ đang chấm điều gì.',
+  'Đặt tân ngữ giữa động từ cuối và 得 làm đứt liên kết cần học. Khi đã nói về bóng rổ, trả lời gọn 打得不错 là đủ.',
+  ['你足球踢得怎么样？','Nǐ zúqiú tī de zěnmeyàng?','Bạn đá bóng thế nào?'],
+  ['妹妹说中文说得很清楚。','Mèimei shuō Zhōngwén shuō de hěn qīngchu.','Em gái nói tiếng Trung rất rõ.'],
+  'Trong 妹妹说中文说得很清楚, vì sao có hai lần 说?','Một lần gọi việc nói tiếng Trung, một lần gắn phần đánh giá',['Một lần gọi việc nói tiếng Trung, một lần gắn phần đánh giá','Để nói em gái nhắc lại câu hai lần','Vì 得 luôn cần hai động từ','Vì câu nói về hai ngôn ngữ'],'说中文 xác định việc được nhận xét. 说 đứng ngay trước 得 để 很清楚 đo mức độ rõ của việc nói ấy.');
+ add('8:1','Bạn muốn so hai người hoặc hai vật theo một tiêu chí, chẳng hạn giá, chiều dài hay độ xa.',
+  'Trong 这家比那家近, lời nhận xét thuộc về 这家. 那家 chỉ làm mốc. Từ 近 cuối câu mới báo người nói đang so khoảng cách. Một quán gần hơn quán kia vẫn có thể xa với bạn.',
+  'Khi hai đối tượng đã rõ, có thể lược danh từ bằng 那家 hoặc 右边的. Phải phục hồi đúng thứ đang so, chẳng hạn hai quán hoặc hai món.',
+  ['弟弟的书包比我的重。','Dìdi de shūbāo bǐ wǒ de zhòng.','Cặp của em trai nặng hơn cặp của tôi.'],
+  ['我的书包比弟弟的轻。','Wǒ de shūbāo bǐ dìdi de qīng.','Cặp của tôi nhẹ hơn cặp của em trai.'],
+  'Hai cốc trà giá 15 và 20 tệ. Cốc bên trái giá 15. Câu nào nói đúng về giá?','左边的比右边的便宜。',['左边的比右边的便宜。','右边的比左边的便宜。','左边的比右边的贵。','左边的和右边的一样贵。'],'左边的 chỉ cốc giá 15, 右边的 chỉ cốc giá 20. 便宜 làm tiêu chí giá thấp hơn. Đảo chủ thể hay đổi thành 贵 đều sai với số tiền.');
+ add('8:2','Bạn đã có một mức làm chuẩn và muốn nhấn rằng vật kia còn cao hơn mức đó theo hướng đang xét.',
+  'Trong 那家已经很近了，这家比那家还近, người nói đã xem quán kia là gần. 还近 đẩy nhận xét thêm về phía gần hơn. 更 cũng tăng mức theo tiêu chí, như 更好看. Câu không cho biết chính xác chênh lệch.',
+  'Đặt 更 hoặc 还 ngay trước phần nhận xét trong mẫu A 比 B + tính từ. Giữ 很 cho câu tả riêng, như 那家很近, hoặc dùng cách đo chênh lệch khác nếu cần.',
+  ['昨天已经很热了，今天比昨天还热。','Zuótiān yǐjīng hěn rè le, jīntiān bǐ zuótiān hái rè.','Hôm qua đã nóng lắm rồi, hôm nay còn nóng hơn.'],
+  ['这间教室比我们的更大。','Zhè jiān jiàoshì bǐ wǒmen de gèng dà.','Phòng học này còn rộng hơn phòng của chúng tôi.'],
+  'Bạn đã thấy cuốn sách kia thú vị. Nói cuốn này còn thú vị hơn.','这本书比那本更有意思。',['这本书比那本更有意思。','这本书比那本很有意思。','这本书和那本一样有意思。','那本书有意思。'],'Chọn 更有意思 để tăng mức thú vị so với cuốn kia. 一样 cho biết ngang nhau. Câu cuối chỉ nhận xét cuốn kia.');
+ add('8:3','Bạn thừa nhận một sự thật, rồi kể một việc xảy ra dù sự thật ấy khiến người nghe chờ kết quả khác.',
+  'Trong 虽然有点儿贵，但是我还是买了, bạn công nhận món hơi đắt. Thường đắt thì người mua dễ bỏ qua; vế sau kể bạn vẫn mua. Vế trước dựng kỳ vọng để vế sau có điểm chuyển.',
+  'Đừng nối 虽然 với 所以 theo mẫu nguyên nhân. Có thể nói 票有点儿贵，但是我还是买了 hoặc 虽然票有点儿贵，我还是买了 khi mạch đã rõ.',
+  ['虽然我来得晚，但是电影还没开始。','Suīrán wǒ lái de wǎn, dànshì diànyǐng hái méi kāishǐ.','Dù tôi đến muộn, phim vẫn chưa bắt đầu.'],
+  ['这家饭馆不大，但是菜很好吃。','Zhè jiā fànguǎn bú dà, dànshì cài hěn hǎochī.','Quán ăn này nhỏ nhưng món ăn rất ngon.'],
+  'Trong 虽然我来得晚，但是电影还没开始, điều gì trái với kỳ vọng?','Người kể đến muộn mà phim vẫn chưa bắt đầu',['Người kể đến muộn mà phim vẫn chưa bắt đầu','Phim đã chiếu từ trước khi người kể đến','Đến muộn làm bộ phim bị hủy','Người kể đã xem phim xong'],'虽然 giữ sự thật là đến muộn. 但是 đưa tình huống chưa bắt đầu vào sau, trái với lo lắng thường có khi đến muộn.');
  const D=window.HAN_HSK2;
- for(const n of notes){const [uid,pos]=n.id.split(':').map(Number),u=D.units.find(u=>u.id===uid),g=u.grammar[pos-1];g.depth=n;u.exercises.push({id:'hsk2:q:depth:'+n.id,lesson:uid,type:'choice',concept:g.id,...n.check,facet:'syntax'});}
+ for(const n of notes){const [uid,pos]=n.id.split(':').map(Number),u=D.units.find(u=>u.id===uid);if(!u)continue;const g=u.grammar[pos-1];g.depth=n;u.exercises.push({id:'hsk2:q:depth:'+n.id,lesson:uid,type:'choice',concept:g.id,...n.check,facet:'syntax'});}
  D.exerciseCount=D.units.reduce((n,u)=>n+u.exercises.length,0);
  window.HAN_GRAMMAR_DEPTH={notes,render(g,esc,audio){const n=g.depth;return `<section class="depth-study"><h3>Khi nào dùng?</h3><p>${esc(n.when)}</p><h3>Vì sao câu có nghĩa ấy?</h3><p>${esc(n.reason)}</p><div class="depth-cases">${n.examples.map(e=>window.HAN_DEPTH_UI.example(e,esc,audio)).join('')}</div><div class="depth-error"><h3>Chỗ dễ áp dụng sai</h3><p>${esc(n.error)}</p></div><p class="tiny muted">Ví dụ và câu hỏi đối chiếu tự biên soạn theo điểm ngữ pháp của bài.</p></section>`;}};
 })();

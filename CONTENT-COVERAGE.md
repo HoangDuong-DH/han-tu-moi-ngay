@@ -1,6 +1,13 @@
-# Nội dung học · Bản 40, ngày 26/11/2026
+# Nội dung học · Bản 41, ngày 26/11/2026
 
 Mở [bài đọc](https://hoangduong-dh.github.io/han-tu-moi-ngay/#read) hoặc [PDF 122 trang](https://hoangduong-dh.github.io/han-tu-moi-ngay/#materials/book).
+
+## Bản 41 · Bài 7 và 8 của HSK 2
+
+- [Bài 7](https://hoangduong-dh.github.io/han-tu-moi-ngay/#hsk2/7) luyện cách kể hai việc nối nhau bằng 一…就… và cách đánh giá động tác với 得, kể cả khi nói rõ môn thể thao.
+- [Bài 8](https://hoangduong-dh.github.io/han-tu-moi-ngay/#hsk2/8) luyện 比 theo giá và vẻ ngoài, chọn 更／还 trước phần đánh giá và nối hai vế bằng 虽然…但是….
+- Hai bài thêm 31 mục theo ngữ cảnh, kể cả 左 và 右 đi cùng 左边 và 右边, với 62 ví dụ. Có sáu điểm ngữ pháp, 18 câu luyện cấu trúc và sáu câu đọc hiểu. Hai đoạn tự biên soạn có 12 câu được tách từ và giải thích vai của từng cụm. Từ và cấu trúc đối chiếu trang in 56–72 của 新HSK教程2, ISBN 9787521368048. [Mục lục giáo trình](https://documents.manchester.ac.uk/display.aspx?DocID=81149)
+- Lộ trình hiện có 124 mục theo ngữ cảnh trong tám bài và 576 mục chữ, từ và cụm trong kho học. Lượt ôn của bài mới dùng lại từ HSK 1 và từ các bài HSK 2 trước.
 
 ## Bản 40 · Đọc Hán–Việt khi bôi đen
 

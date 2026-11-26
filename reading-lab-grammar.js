@@ -177,6 +177,36 @@
   '地 hướng tới động từ phía sau. 的 thường dẫn tới danh từ, 得 trong 说得很好 mở phần đánh giá sau động từ. Ba chữ đồng âm de nhưng quan hệ và vị trí khác nhau; nhiều trạng ngữ thời gian/nơi chốn không cần 地.',
   '不高兴地说 có thể tả cách nói không vui; 没高兴地说 phủ định một sự việc được tả như thế, không tự khẳng định cảm xúc. Muốn diễn đạt một ý cụ thể cần chọn cả câu, không chỉ thay trợ từ.',
   ['他慢慢地走进教室。','Tā mànmàn de zǒu jìn jiàoshì.','Anh ấy từ từ bước vào phòng học.','慢慢地 bổ nghĩa cho 走; 教室 là đích sau 进. Không viết 明天地去 cho “ngày mai đi”.'],['地','的','得','舒服','睡觉','高兴']);
+ d('hsk2:g:7:1','一 + mốc A，(chủ ngữ) + 就 + việc B',
+  [['一到公园','一 gắn với cả việc đến công viên.'],['就开始跑步','就 báo lúc vừa đến cũng là lúc bắt đầu chạy.']],
+  'Trong câu kể một lần, mô tả hai sự việc đứng sát nhau. Trong 我一有空就跑步, nói thói quen hễ rảnh là chạy. Mốc A cũng có thể thuộc về người khác, như 你一到，我就给你打电话.',
+  'Muốn hỏi, giữ mốc rồi mở câu hỏi ở vế sau, như 你一到家就工作吗？ Nếu nói 一到家就不想说话, 不 thuộc phản ứng ở vế sau, còn mốc đến nhà vẫn được giữ.',
+  ['他一听见下课铃就往外跑。','Tā yì tīngjiàn xiàkèlíng jiù wǎng wài pǎo.','Vừa nghe chuông tan học là cậu ấy chạy ra ngoài.','听见下课铃 là mốc, 往外跑 là phản ứng xảy ra ngay sau đó.'],['从','往','跑','开始','跑步']);
+ d('hsk2:g:7:2','Động từ + 得 + cụm đánh giá',
+  [['跑','Động tác được nhận xét.'],['得不快','得 nối sang phần đánh giá tốc độ. 不 chỉ phủ định 快.']],
+  'Có thể đánh giá tốc độ, mức độ rõ hay trạng thái, như 游得快 và 说得很清楚. 得 đọc nhẹ. 地 trong 慢慢地跑 đứng trước động từ và tả cách làm, còn 得 đứng sau động từ.',
+  'Dùng 跑得怎么样 hoặc 跑得快不快 để hỏi. 跑得不快 nói chạy chưa nhanh. 不跑 phủ định hành động, còn 跑不快 thường nói không thể chạy nhanh.',
+  ['她说得不快，我听得很清楚。','Tā shuō de bú kuài, wǒ tīng de hěn qīngchu.','Cô ấy nói không nhanh, tôi nghe rất rõ.','Hai phần sau 得 nhận xét hai hành động khác nhau của hai người.'],['得','跑','快','说','听']);
+ d('hsk2:g:7:3','Tân ngữ + V + 得 + đánh giá, hoặc V + tân ngữ + V + 得 + đánh giá',
+  [['小林篮球','小林 là người chơi. 篮球 nói rõ đang xét môn nào.'],['打得很好','打 đứng ngay trước 得 để nhận đánh giá 很好.']],
+  'Khi muốn nói cả môn/chủ đề, đặt nó trước động từ hoặc nhắc lại động từ sau tân ngữ. Với tên hoạt động như 游泳, có thể nói 游泳游得快. Khi hoạt động đã rõ, 游得快 đủ ý.',
+  'Hỏi bằng 你篮球打得怎么样？ Phủ định chất lượng bằng 你篮球打得不太好. Vị trí của 篮球 không đổi phạm vi phủ định. 不 ở trong phần đánh giá sau 得.',
+  ['他写汉字写得很慢。','Tā xiě Hànzì xiě de hěn màn.','Bạn ấy viết chữ Hán rất chậm.','写汉字 là hoạt động. Lần 写 thứ hai nhận 得很慢 để nói viết chậm.'],['篮球','足球','打','游泳','得']);
+ d('hsk2:g:8:1','A + 比 + B + tính từ hoặc cụm tính từ',
+  [['左边的','A, chiếc đồng hồ ở bên trái.'],['比右边的','比 dẫn B, chiếc đồng hồ ở bên phải.'],['便宜','Tiêu chí đang xét là giá thấp hơn.']],
+  'Câu cho biết thứ tự tương đối. Cả hai chiếc vẫn có thể đắt. 的 lược 手表 vì đã rõ. Ở tình huống mới, hãy gọi rõ đồ vật trước khi dùng 左边的 và 右边的.',
+  'Hỏi bằng 左边的比右边的便宜吗？ Trả lời bằng số hoặc đổi chiều so sánh tùy thực tế. A 不比 B 便宜 chỉ nói A không rẻ hơn B, có thể bằng giá hoặc đắt hơn.',
+  ['我的那双鞋比你的便宜。','Wǒ de nà shuāng xié bǐ nǐ de piányi.','Đôi giày của tôi rẻ hơn đôi của bạn.','你的 lấy lại danh từ 鞋 đã nói ở đầu.'],['比','便宜','贵','左边','右边']);
+ d('hsk2:g:8:2','A + 比 + B + 更／还 + tính từ',
+  [['右边的比左边的','Giữ nguyên thứ tự chiếc được đánh giá và chiếc làm chuẩn.'],['更好看','更 tăng mức của vẻ đẹp. Giá không phải tiêu chí của câu này.']],
+  '更 cho biết mức cao hơn trên thang đang xét. 还 trong 比昨天还冷 thường hợp khi người nghe đã biết hôm qua lạnh và nay còn lạnh hơn. Cả hai vẫn cần hiểu chuẩn so sánh.',
+  'Trong mẫu đang học, đặt 更 hoặc 还 ngay trước tính từ, như 比那条更长. Giữ 很 cho lời nhận xét độc lập 那条很长. Hỏi vẫn dùng 吗 ở cuối câu.',
+  ['这条路比昨天走的那条更长。','Zhè tiáo lù bǐ zuótiān zǒu de nà tiáo gèng cháng.','Đường này dài hơn con đường đi hôm qua.','昨天走的那条 xác định chuẩn, còn 更长 nói chiều dài.'],['比','长','有意思','好看','手表']);
+ d('hsk2:g:8:3','虽然 + điều được thừa nhận，但是 + tình huống trái kỳ vọng',
+  [['虽然我忘了自己的生日','Người kể công nhận chính mình đã quên.'],['但是妹妹记得','Đưa vào một người khác vẫn nhớ đúng ngày đó.']],
+  'Giữ hai câu hỏi khi đọc. Điều gì dễ làm ta chờ một kết quả khác, và kết quả nào thật sự xảy ra? Với hai chủ thể khác nhau, câu dễ theo dõi khi mỗi vế nêu rõ người làm.',
+  'Có thể lược một trong hai từ nối khi ý đã rõ. Dùng 虽然…但是… cho chuyển ý, dùng 因为…所以… cho nguyên nhân thuận với kết quả. Từ phủ định trong vế nào chỉ đổi thông tin của vế đó.',
+  ['虽然这份礼物不贵，但是我很喜欢。','Suīrán zhè fèn lǐwù bú guì, dànshì wǒ hěn xǐhuan.','Dù món quà không đắt, tôi rất thích.','Điểm nhấn ở sở thích của người nhận, sau khi đã thừa nhận chuyện giá.'],['虽然','但是','记得','生日','礼物']);
  const repeated=L.grammar.get('hsk2:g:6:1');
  repeated.pronunciation={note:'Pinyin ở đây dùng dạng ghi shūshūfúfú và gāogāoxìngxìng của 新华拼写词典. Nhịp nói và cách đọc nhẹ có thể khác; không suy rằng mọi dạng AABB đều giữ hoặc đổi thanh giống nhau.',url:'https://pinyin.info/readings/xinhua_pinxie_cidian/b05_adjectives.html',title:'新华拼写词典 · mục AABB (bản trích được nhà xuất bản cho phép)'};
 })();

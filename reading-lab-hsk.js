@@ -42,6 +42,79 @@
  a('中午|我们|吃|了@aspect|鱼|、|肉|什么的|。','Zhōngwǔ wǒmen chī le yú, ròu shénme de.','Trưa chúng tôi ăn cá, thịt và những món tương tự.',[['中午我们吃了','Ai làm gì khi nào?','Nhóm ăn vào buổi trưa.'],['鱼肉什么的','Ăn những gì?','Nêu cá, thịt làm ví dụ rồi để mở danh sách bằng 什么的.']],'Văn bản chưa nêu các món khác là gì. Không thêm bánh sinh nhật vào câu trả lời chỉ vì đang kể sinh nhật.',['hsk2:g:6:2']),
  a('吃完|饭|，|她|想|出去|玩|，|我|想|在@place|家|舒舒服服|地@adverb|休息|。','Chīwán fàn, tā xiǎng chūqù wán, wǒ xiǎng zài jiā shūshūfúfú de xiūxi.','Ăn xong, em muốn ra ngoài chơi, còn tôi muốn nghỉ thoải mái ở nhà.',[['吃完饭','Mốc sau bữa ăn','完 nêu kết quả xong; 饭 là đối tượng ăn.'],['她想出去玩','Ý muốn em','出去 rời khỏi nhà theo điểm nhìn trong cảnh; 玩 là mục đích.'],['我想在家舒舒服服地休息','Ý muốn người kể','在家 là nơi, 舒舒服服地 là cách nghỉ.']],'Hai vế đổi chủ ngữ rõ ràng 她 / 我. Cả hai còn nằm sau 想 nên chưa xác nhận ai đã ra ngoài hoặc đã ngủ.',['hsk2:g:3:1','hsk2:g:6:3','modals'])
  ],'Mẫu 给 / 送 + người + vật nối từ cũ với món quà; 想 giữ hai lựa chọn ở mức dự định. Phân biệt địa điểm 在家 và cách thức 舒舒服服地.',[['她高兴地打开了礼物。','Tā gāoxìng de dǎkāi le lǐwù.','Em vui vẻ mở quà.'],['这是她的礼物。','Zhè shì tā de lǐwù.','Đây là quà của em.'],'地 gắn cách làm với động từ; 的 nối quan hệ với danh từ. Cùng âm de không thay được chữ theo cảm tính.']);
+ const L=window.HAN_READING_LAB;
+ const spot=(ref,py,meaning,kind,note,links)=>L.term(ref,py,meaning,kind,note,links);
+ spot('星期六@hsk7','xīngqīliù','thứ Bảy','Mốc thời gian','星期六 đứng cạnh 早上 để chỉ buổi sáng của ngày thứ Bảy.',['星期','六']);
+ spot('小林@hsk7','Xiǎolín','Tiểu Lâm','Tên người','Tên gọi thân mật của người bạn đi tập cùng.');
+ spot('出发@hsk7','chūfā','lên đường, xuất phát','Động từ','从学校 đặt điểm xuất phát cho động từ 出发.',['出','发']);
+ spot('公园@hsk7','gōngyuán','công viên','Nơi chốn','Là đích được hướng tới với 往, và là nơi đã tới trong 到公园.',['公园']);
+ spot('从@hsk7','cóng','từ, từ chỗ','Giới từ','Nêu điểm xuất phát, ở đây là 学校.',['从']);
+ spot('往@hsk7','wǎng','về phía','Giới từ','Nêu hướng di chuyển. Động từ 走 theo sau cho biết di chuyển bằng cách đi bộ.',['往']);
+ spot('一@hsk7','yí','vừa, hễ','Dấu hiệu đặt mốc','Đi với 就 ở vế sau. 一 đứng trước 到, đọc yí trong cụm 一到.',['一']);
+ spot('就@hsk7','jiù','liền, ngay sau đó','Phó từ','Vừa thực hiện mốc trước 就, hành động sau 就 đã bắt đầu.',['就']);
+ spot('就@hsk7-react','jiù','bèn, thế là','Phó từ','Dẫn hành động Tiểu Lâm thực hiện khi thấy bạn chạy chậm.',['就']);
+ spot('得@hsk7','de','mở phần đánh giá sau động từ','Trợ từ','Đọc nhẹ. Trong 跑得不快, 得 nối động tác 跑 với đánh giá 不快.',['得']);
+ spot('慢慢@hsk7','mànmàn','chậm rãi, từ từ','Cách thức','Dạng lặp của 慢, đi với 地 để làm cách thức của 跑.',['慢']);
+ spot('打球@hsk7','dǎ qiú','chơi bóng','Cụm động từ','Trong câu hẹn, 球 nối lại môn bóng rổ đã nhắc đến.',['打','球','篮球']);
+ spot('教@hsk7','jiāo','dạy','Động từ','Đọc jiāo trong 教我 và 教他游泳. Khi gặp 教室, chữ 教 đọc jiào.',['教','老师','教室']);
+ spot('下次@hsk7','xià cì','lần sau','Mốc thời gian','下 đứng trước 次 để nói tới lần kế tiếp.',['下','次']);
+ spot('日子@hsk8','rìzi','ngày, dịp','Danh từ','什么日子 hỏi hôm nay là dịp gì.',['日']);
+ spot('记得@hsk8','jìde','nhớ, còn nhớ','Động từ','Cả từ có thể dẫn điều người đó nhớ. 得 ở đây đọc nhẹ.',['记得']);
+ spot('想了想@hsk8','xiǎng le xiang','nghĩ một lát','Động từ lặp','Nhịp 想了想 cho biết người nói đã ngẫm thử một lúc.',['想']);
+ spot('只@hsk8','zhǐ','chỉ','Phó từ','Chỉ giới hạn điều mà người kể nhớ lúc đó.',['只']);
+ spot('比@hsk8','bǐ','so với','Giới từ','Dẫn mốc đem so. Tiêu chí nằm ở phần sau như 好看 hay 便宜.',['比']);
+ spot('更@hsk8','gèng','hơn, còn hơn','Phó từ mức độ','Tăng mức của 好看 trong vế so sánh.',['更','比']);
+ spot('块@hsk8','kuài','chiếc','Lượng từ','Lượng từ cho 手表. 那块 ở câu trước có thể lược cả danh từ.',['块','手表']);
+ spot('送给@hsk8','sònggěi','tặng cho','Cụm động từ','送 gọi hành động tặng. 给 mở chỗ đặt người nhận ở ngay sau.',['送','给']);
+ spot('还@hsk8','hái','còn, thêm nữa','Phó từ','Thêm việc gọi món vào sau việc tặng đồng hồ.',['还']);
+ spot('点@hsk8','diǎn','gọi món','Động từ','Tân ngữ là món ăn. Chữ 点 ở đây báo hành động chọn món.',['点']);
+ spot('忘@hsk8','wàng','quên','Động từ','忘了 và 记得 tạo thế đối lại trong câu cuối.',['忘','记得']);
+ spot('的@hsk8-possessive','de','của','Trợ từ sở hữu','自己的生日 là sinh nhật của chính người mà 自己 nói tới. Trong câu này là người kể.',['的','自己']);
+
+ h(7,'Một buổi tập với Tiểu Lâm','Theo hành trình từ trường ra công viên, rồi xem ai làm gì và làm tốt đến mức nào.',[
+ a('星期六@hsk7|早上|，|我|和|小林@hsk7|从@hsk7|学校|出发@hsk7|，|往@hsk7|公园@hsk7|走|。','Xīngqīliù zǎoshang, wǒ hé Xiǎolín cóng xuéxiào chūfā, wǎng gōngyuán zǒu.','Sáng thứ Bảy, tôi và Tiểu Lâm từ trường đi bộ về phía công viên.',
+  [['星期六早上','Khi nào?','Đặt mốc buổi sáng thứ Bảy cho cả hai việc.'],['我和小林','Ai đi?','和 nối hai người cùng làm chủ ngữ.'],['从学校出发','Đường bắt đầu ở đâu?','从 dẫn nơi xuất phát là trường.'],['往公园走','Đi theo hướng nào?','往 dẫn hướng công viên. 走 nói cách di chuyển.']],
+  'Theo câu này, hai người đã rời trường và đang đi về hướng công viên. Đến được công viên hay chưa là thông tin ở câu tiếp theo.',['time']),
+ a('我们|一@hsk7|到|公园@hsk7|，|就@hsk7|开始|跑步|。','Wǒmen yí dào gōngyuán, jiù kāishǐ pǎobù.','Vừa đến công viên là chúng tôi bắt đầu chạy bộ.',
+  [['我们','Ai?','Vẫn là hai người ở câu trước.'],['一到公园','Mốc nào?','到公园 là đến nơi. 一 lấy cả việc đến làm mốc.'],['就开始跑步','Liền làm gì?','就 nối mốc ấy với việc bắt đầu chạy.']],
+  '一 đứng trước động từ 到. Đọc 一到 và 就开始 cùng nhau sẽ thấy cuộc chạy bắt đầu ngay khi họ vừa đến.',['hsk2:g:7:1']),
+ a('我|跑|得@hsk7|不|快|，|小林@hsk7|就@hsk7-react|和|我|一起|慢慢@hsk7|地@adverb|跑|。','Wǒ pǎo de bú kuài, Xiǎolín jiù hé wǒ yìqǐ mànmàn de pǎo.','Tôi chạy không nhanh, Tiểu Lâm bèn chạy chậm cùng tôi.',
+  [['我','Ai chạy trước?','Người đang kể.'],['跑得不快','Nhận xét điều gì?','不快 nhận xét tốc độ sau khi đã nêu việc chạy.'],['小林就和我一起','Tiểu Lâm phản ứng thế nào?','就 nối hành động Tiểu Lâm với tình huống của bạn.'],['慢慢地跑','Chạy theo cách nào?','慢慢地 đặt cách thức chậm rãi ngay trước 跑.']],
+  'Hai tiếng de cùng nằm trong một câu. 得 mở lời đánh giá tốc độ của tôi. 地 giúp người đọc hình dung cách Tiểu Lâm chạy bên cạnh tôi.',['hsk2:g:7:2','hsk2:g:6:3']),
+ a('公园@hsk7|里|有|人|踢|足球|，|我们|想|先|打|篮球|。','Gōngyuán li yǒu rén tī zúqiú, wǒmen xiǎng xiān dǎ lánqiú.','Trong công viên có người đá bóng, còn chúng tôi muốn chơi bóng rổ trước.',
+  [['公园里','Ở đâu?','里 đặt cảnh bên trong công viên.'],['有人踢足球','Ai đang làm gì?','有人 giới thiệu những người khác đang đá bóng.'],['我们想先打篮球','Hai người chọn gì?','想 nêu ý định của họ. 先 đặt bóng rổ trước những hoạt động khác.']],
+  'Chủ thể đổi ở dấu phẩy. Người đá bóng là 有人, nhóm muốn chơi bóng rổ là 我们. Động từ đổi theo môn, 踢足球 và 打篮球.',['place']),
+ a('小林@hsk7|篮球|打|得@hsk7|很|好|，|我|想|请|他|教@hsk7|我|。','Xiǎolín lánqiú dǎ de hěn hǎo, wǒ xiǎng qǐng tā jiāo wǒ.','Tiểu Lâm chơi bóng rổ rất giỏi nên tôi muốn nhờ cậu ấy dạy.',
+  [['小林','Ai được nhận xét?','Tiểu Lâm là người chơi.'],['篮球','Môn nào?','Tân ngữ đặt trước khối đánh giá.'],['打得很好','Chơi ra sao?','打 đứng sát 得 và phần 很好 đánh giá cách chơi.'],['我想请他教我','Ai dạy ai?','他 sau 请 là Tiểu Lâm, đồng thời là người thực hiện 教.']],
+  'Đọc 篮球 trước để biết phạm vi câu khen. Người kể có lý do nhờ dạy bóng rổ, nhưng câu chưa đánh giá năng lực của Tiểu Lâm ở những môn khác.',['hsk2:g:7:3','hsk2:g:1:3']),
+ a('下次@hsk7|他|教@hsk7|我|打球@hsk7|，|我|教@hsk7|他|游泳|。','Xià cì tā jiāo wǒ dǎ qiú, wǒ jiāo tā yóuyǒng.','Lần sau cậu ấy dạy tôi chơi bóng, còn tôi dạy cậu bơi.',
+  [['下次','Khi nào?','Hẹn lần kế tiếp, làm mốc cho hai vế song song.'],['他教我打球','Ai dạy chơi bóng?','Tiểu Lâm dạy người kể. 打球 quay về bóng rổ vừa nói.'],['我教他游泳','Ai dạy bơi?','我 và 他 đổi vai. Người kể dạy Tiểu Lâm.']],
+  'Câu cuối không nói họ đã tập bơi. Cái kết nằm ở việc đổi vai. Người vừa nhờ bạn dạy bóng cũng có một môn để dạy lại.',['time','roles'])
+ ],'Nối 从 và 往 với 学校, 走, rồi dùng 快 để nói về cách chạy. 地 đã gặp ở bài 6; đặt 慢慢地跑 cạnh 跑得不快 để thấy hai vị trí trong một câu.',
+ [['我跑得不快。','Wǒ pǎo de bú kuài.','Tôi chạy không nhanh.'],['我今天不跑。','Wǒ jīntiān bù pǎo.','Hôm nay tôi không chạy.'],'Trong câu đầu, 不 thuộc phần nhận xét tốc độ. Trong câu sau, 不 phủ định hành động chạy.']);
+
+ h(8,'Chiếc đồng hồ bên phải','Theo câu hỏi buổi sáng đến món quà buổi tối, rồi tìm chính xác chiếc nào rẻ hơn và chiếc nào được chọn.',[
+ a('早上|，|妹妹|问|我|：|“|你|记得@hsk8|今天|是|什么|日子@hsk8|吗|？|”','Zǎoshang, mèimei wèn wǒ: “Nǐ jìde jīntiān shì shénme rìzi ma?”','Sáng, em gái hỏi tôi có nhớ hôm nay là ngày gì không.',
+  [['早上','Khi nào?','Đặt cảnh trước buổi đi mua quà.'],['妹妹问我','Ai hỏi ai?','Em gái hỏi người kể.'],['你记得','Hỏi về điều gì?','Nhân vật hỏi người đối diện có nhớ hay không.'],['今天是什么日子吗','Điều cần nhớ là gì?','今天是什么日子 là nội dung được nhớ. 吗 ở cuối hỏi có nhớ cả điều đó không.']],
+  'Câu hỏi chỉ gợi rằng ngày hôm nay đặc biệt. Người em vẫn chưa nói ra đó là dịp gì. Đọc tiếp để xem người kể nhớ được đến đâu.',['question']),
+ a('我|想了想@hsk8|，|只@hsk8|记得@hsk8|晚上|要|一起|去|饭馆|吃|饭|。','Wǒ xiǎng le xiang, zhǐ jìde wǎnshang yào yìqǐ qù fànguǎn chī fàn.','Tôi nghĩ một lúc, chỉ nhớ tối sẽ cùng nhau ra quán ăn.',
+  [['我想了想','Người kể làm gì?','Nghĩ thử một lúc. Dạng lặp không đếm hai lần suy nghĩ.'],['只记得','Chỉ nhớ đến đâu?','只 giới hạn phạm vi điều người kể nhớ.'],['晚上要一起去饭馆吃饭','Nhớ kế hoạch nào?','晚上 đặt mốc. 要 đưa việc đi ăn vào kế hoạch, chưa phải việc đã xảy ra.']],
+  'Câu này trả lời được hai người sẽ làm gì tối nay, nhưng chưa trả lời đúng câu hỏi về ngày đặc biệt. Chữ 只 cho người đọc thấy khoảng trống ấy.',['hsk2:g:3:2','time']),
+ a('吃|饭|以前|，|我们|去|商场|看|手表|，|左边|的@nominal|比@hsk8|右边|的@nominal|便宜|。','Chī fàn yǐqián, wǒmen qù shāngchǎng kàn shǒubiǎo, zuǒbian de bǐ yòubian de piányi.','Trước bữa tối, chúng tôi đến trung tâm thương mại xem đồng hồ. Chiếc bên trái rẻ hơn chiếc bên phải.',
+  [['吃饭以前','Vào lúc nào?','以前 lấy lúc ăn làm mốc rồi đặt cuộc đi xem đồng hồ trước đó.'],['我们去商场看手表','Ai đi xem gì?','去商场 là đến trung tâm thương mại; mục đích lần này là xem đồng hồ.'],['左边的','Chiếc nào đang được nhận xét?','的 lược 手表 vừa xuất hiện.'],['比右边的便宜','So với mẫu nào, về mặt gì?','比 dẫn chiếc bên phải làm chuẩn. 便宜 chọn tiêu chí giá.']],
+  'Đọc tới 便宜 mới biết tiêu chí. Câu chỉ đủ để kết luận thứ tự giá giữa hai chiếc. Lúc này người kể chưa nói họ mua chiếc nào.',['hsk2:g:8:1','hsk2:g:4:3']),
+ a('妹妹|觉得|右边|的@nominal|比@hsk8|左边|的@nominal|更@hsk8|好看|，|就|买|了@aspect|右边|那|块@hsk8|。','Mèimei juéde yòubian de bǐ zuǒbian de gèng hǎokàn, jiù mǎi le yòubian nà kuài.','Em gái thấy chiếc bên phải đẹp hơn nên mua chiếc đó.',
+  [['妹妹觉得','Ý kiến của ai?','觉得 đưa phần sau vào đánh giá của người em.'],['右边的','Chiếc được đánh giá là chiếc nào?','Chiếc bên phải, vẫn là đồng hồ đang xem.'],['比左边的更好看','Tính theo tiêu chí nào?','更 tăng mức 好看 so với bên trái.'],['就买了右边那块','Mua chiếc nào?','那块 lược 手表. 了 sau 买 kể việc mua đã thực hiện.']],
+  'Câu trước xếp hai chiếc theo giá. Câu này đổi sang vẻ ngoài và cho người em nói ý mình. Người em chọn chiếc đẹp hơn theo mắt em, dù chiếc ấy đắt hơn theo câu trước.',['hsk2:g:8:2','le']),
+ a('到|了@aspect|饭馆|，|她|送给@hsk8|我|那|块@hsk8|手表|，|还@hsk8|点@hsk8|了@aspect|我|爱|吃|的@modifier|菜|。','Dào le fànguǎn, tā sònggěi wǒ nà kuài shǒubiǎo, hái diǎn le wǒ ài chī de cài.','Đến quán, em tặng tôi chiếc đồng hồ và gọi thêm món tôi thích ăn.',
+  [['到了饭馆','Khi đến đâu?','Mốc tới quán mở đoạn tặng quà.'],['她送给我那块手表','Ai tặng ai thứ gì?','她 là em gái. 我 nhận chiếc đồng hồ đã chọn.'],['还点了','Làm thêm gì?','还 thêm hành động gọi món.'],['我爱吃的菜','Món nào?','我爱吃 đứng trước 的 để xác định món ăn người kể thích.']],
+  'Đến đây mới rõ ai nhận chiếc đồng hồ. Cùng là 的, trong 我爱吃的菜 thì danh từ 菜 hiện rõ. Trong 右边的 ở câu trước, danh từ 手表 được lược.',['hsk2:g:2:3','hsk2:g:4:3']),
+ a('虽然|我|忘@hsk8|了@aspect|自己|的@hsk8-possessive|生日|，|但是|妹妹|记得@hsk8|。','Suīrán wǒ wàng le zìjǐ de shēngrì, dànshì mèimei jìde.','Tôi quên sinh nhật của mình, còn em thì nhớ.',
+  [['虽然我忘了自己的生日','Sự thật nào được thừa nhận?','自己 quay về 我. Người kể quên ngày sinh nhật của chính mình.'],['但是妹妹记得','Người khác đã làm gì ngược lại?','记得 lược nội dung sinh nhật người kể, vốn đã có ngay ở vế trước.']],
+  'Câu cuối mới trả lời câu hỏi “ngày gì” ở đầu đoạn. Hai từ 忘 và 记得 đứng ở hai phía, cho thấy vì sao một bữa ăn bình thường với người kể lại thành dịp tặng quà với em gái.',['hsk2:g:8:3'])
+ ],'Lấy 红色的 ở bài 4 làm mẫu để hiểu 左边的 và 右边的. Lấy 生日、礼物、送 ở bài 6 để kể lại bữa ăn. Chú ý 点菜 là gọi món, còn 点 trong 几点 hỏi giờ.',
+ [['左边的比右边的便宜。','Zuǒbian de bǐ yòubian de piányi.','Chiếc bên trái rẻ hơn chiếc bên phải.'],['右边的比左边的更好看。','Yòubian de bǐ zuǒbian de gèng hǎokàn.','Chiếc bên phải còn đẹp hơn chiếc bên trái.'],'Hai câu cùng có thể đúng, vì tiêu chí của câu đầu là giá còn câu sau là vẻ ngoài.']);
+
  // Keep comprehension prompts within what the revised passage actually establishes.
  const units=window.HAN_HSK2.units;
  units.find(u=>u.id===2).passage.questions.find(q=>q.id==='hsk2:p:2:3').why='Lời đáp “不是，是明天的” sửa ngày trên vé thành ngày mai; 的 lược 电影票 đã có trong câu hỏi.';
