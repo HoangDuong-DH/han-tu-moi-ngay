@@ -6,6 +6,7 @@
   const scopeSelector = '[data-study-text]';
   const edge = /^[\p{P}\s]+|[\p{P}\s]+$/gu;
   const key = text => text.normalize('NFC').trim().replace(edge,'').replace(/\s+/gu,'');
+  const hanChars = text => text.match(/\p{Script=Han}/gu) || [];
   const extras = [
     ['孩子们','háizimen','bọn trẻ','们 đánh dấu số nhiều khi nói về người. Cả cụm là chủ ngữ.'],
     ['放学','fàngxué','tan học','Cụm chỉ lúc kết thúc buổi học. Chủ ngữ là học sinh.'],
@@ -16,8 +17,13 @@
     ['买菜','mǎi cài','đi chợ mua đồ ăn','菜 trong cụm này có thể gồm cả thực phẩm nấu bữa, tùy ngữ cảnh.'],
     ['孩子們放學','háizimen fàngxué','Bọn trẻ tan học.','孩子們 là chủ ngữ. 放學 gọi việc tan học.',true]
   ];
+  const sentenceGlosses = new Map([
+    ['孩子们放学就回家吃饭',[
+      {han:'就',py:'jiù',meaning:'liền, ngay sau đó',note:'Nối lúc tan học với việc về nhà ngay sau đó.'}
+    ]]
+  ]);
 
-  function createLookupIndex(words, lexicon) {
+  function createLookupIndex(words, lexicon, hanViet = window.HAN_STUDY_HAN_VIET) {
     const catalogue = new Map(words.map(word => [word.han,word]));
     const phrases = new Map();
     const sentences = new Map();
@@ -35,7 +41,7 @@
       const id = key(text);
       if (!id || !vi || sentences.has(id)) return;
       const scoped = new Map();
-      for (const term of terms) {
+      for (const term of [...terms,...(sentenceGlosses.get(id) || [])]) {
         const form = key(term.han);
         if (form && han.test(form) && (term.meaning || term.note) && !scoped.has(form)) {
           const word = catalogue.get(form) || term.links?.map(link => catalogue.get(link)).find(Boolean);
@@ -63,8 +69,8 @@
     for (const article of window.HAN_DEEP_READING_DATA.articles) {
       const authored = new Map();
       const notes = new Map();
-      for (const [forms,py,meaning,note] of article.studyGlossary || []) {
-        for (const form of forms) authored.set(key(form),{han:form,py,meaning,note,word:catalogue.get(key(form))});
+      for (const [forms,py,meaning,note,breakdown] of article.studyGlossary || []) {
+        for (const form of forms) authored.set(key(form),{han:form,py,meaning,note,breakdown,word:catalogue.get(key(form))});
       }
       for (const example of article.examples) {
         const segments = (example.segments || []).map(([text,note]) => ({han:text,note}));
@@ -129,6 +135,31 @@
       return rows;
     }
 
+    function charactersFor(text,term,scoped) {
+      const displayed = hanChars(text);
+      const indexed = hanViet?.characters(text,term?.py || '',term?.traditional) || [];
+      const fromWord = term?.word?.hv?.trim().split(/\s+/u) || [];
+      return displayed.map((han,index) => {
+        const row = indexed[index];
+        const [hv,meaning] = term?.breakdown?.characters?.[index] || [];
+        const known = entry(han,scoped);
+        const usualMeaning = row?.py && known?.py !== row.py ? '' : known?.meaning;
+        return {
+          han,
+          hv:hv || (fromWord.length === displayed.length ? fromWord[index] : '')
+            || row?.hv || known?.word?.hv || '',
+          py:row?.py || known?.py || '',
+          meaning:meaning || row?.meaning || usualMeaning || ''
+        };
+      });
+    }
+
+    function hanVietFor(characters) {
+      if (characters.length === 1) return characters[0].hv;
+      return characters.length && characters.every(part=>part.hv && !part.hv.includes('/'))
+        ? characters.map(part=>part.hv).join(' ') : '';
+    }
+
     return (text,context = {}) => {
       const selected = key(text);
       const full = key(context.text || '');
@@ -144,12 +175,38 @@
       const term = entry(selected,scoped);
       const note = articleNotes.get(context.article)?.get(selected);
       const direct = term?.note || !note ? term : {...note,...term,note:note.note};
-      const parts = split(selected,scoped);
-      const meaning = (sameLine && context.vi) || exact?.vi || direct?.meaning || '';
-      const hsk = !((sameLine && context.vi) || exact?.vi) ? direct?.hsk : undefined;
+      const fullTranslation = (sameLine && context.vi) || exact?.vi || '';
+      let parts = split(selected,scoped);
+      let characters;
+      const choices = direct?.breakdown;
+      if (choices) {
+        const han = hanChars(selected);
+        characters = charactersFor(selected,direct,scoped);
+        let offset = 0;
+        parts = choices.chunks.map(length => {
+          const form = han.slice(offset,offset+length).join('');
+          const hv = hanVietFor(characters.slice(offset,offset+length));
+          offset += length;
+          return {...entry(form,scoped),han:form,hv};
+        });
+      } else {
+        characters = [];
+        parts = parts.map(part => {
+          const breakdown = charactersFor(part.han,part,scoped);
+          characters.push(...breakdown);
+          return {...part,hv:hanVietFor(breakdown),
+            meaning:part.meaning || (breakdown.length === 1 ? breakdown[0].meaning : '')};
+        });
+      }
+      const singleUnit = parts.length === 1 && key(parts[0].han) === selected;
+      const meaning = fullTranslation || direct?.meaning || (singleUnit ? parts[0].meaning : '');
+      const hsk = fullTranslation ? undefined : direct?.hsk;
+      const isSentence = Boolean(direct?.composed || (fullTranslation && (!singleUnit || /[。！？.!?]/u.test(text))));
       const py = (sameLine && context.py) || exact?.py || direct?.py
         || (onlyHanWords.test(selected) && parts.length && parts.every(part => part.py) ? parts.map(part => part.py).join(' ') : '');
-      return {text,meaning,py,direct,parts,hsk};
+      const showWholeReading = choices || (!isSentence && (direct?.meaning || singleUnit));
+      const hv = showWholeReading ? hanVietFor(characters) : '';
+      return {text,meaning,py,hv,direct,parts,characters,hsk,isSentence,authoredCharacters:Boolean(choices)};
     };
   }
 
@@ -169,6 +226,7 @@
     let lookup;
     let scheduled = false;
     const lexicon = window.HAN_HSK_LEXICON;
+    const hanViet = window.HAN_STUDY_HAN_VIET;
     const scopeOf = node => (node?.nodeType === 1 ? node : node?.parentElement)?.closest(scopeSelector);
     const desktop = window.matchMedia('(min-width: 761px) and (pointer: fine)');
     const status = text => { panel.querySelector('[role="status"]').textContent = text; };
@@ -206,36 +264,66 @@
       panel.style.top = Math.max(pad,Math.min(top,viewportHeight - panelHeight - pad)) + 'px';
     }
 
-    function partsMarkup(result) {
-      if (!result.parts.length || (result.meaning && result.parts.length === 1 && key(result.text) === key(result.parts[0].han))) return '';
-      return '<details class="study-parts"><summary>Từ trong đoạn</summary><ul>'
-        + result.parts.map(part => '<li><div><strong lang="zh-CN">' + esc(part.han) + '</strong>'
-          + (part.py ? '<span lang="zh-Latn">' + esc(part.py) + '</span>' : '')
-          + (part.word ? '<button type="button" class="text-btn" data-study-card="' + esc(part.word.han) + '">Thẻ từ</button>' : '')
-          + '</div>' + (part.meaning || part.note ? '<p>' + esc(part.meaning || part.note) + '</p>'
-            + (part.meaning && part.note ? '<p class="study-part-note">' + esc(part.note) + '</p>' : '')
-            : '<p class="study-part-note">Chưa có nghĩa cụm này trong kho.</p>') + '</li>').join('') + '</ul></details>';
+    function briefMeaning(meaning) {
+      return meaning?.split(' • ').slice(0,2).join(' · ') || '';
+    }
+
+    function readingsMarkup(part,showPinyin = true) {
+      return (part.hv ? '<span class="study-hv">' + esc(part.hv) + '</span>' : '')
+        + (showPinyin && part.py ? '<span class="study-py" lang="zh-Latn">' + esc(part.py) + '</span>' : '');
+    }
+
+    function rowsMarkup(parts,label,showPinyin = true) {
+      return '<dl class="study-entries" aria-label="' + esc(label) + '">'
+        + parts.map(part => {
+          const name = '<span lang="zh-CN">' + esc(part.han) + '</span>';
+          const title = part.word ? '<button type="button" class="study-unit-link" data-study-card="'
+            + esc(part.word.han) + '" aria-label="Mở thẻ từ ' + esc(part.han) + '">' + name + '</button>' : name;
+          const shortNote = !part.meaning && part.note?.length <= 82 ? part.note : '';
+          const meaning = briefMeaning(part.meaning) || shortNote;
+          return '<div class="study-entry"><dt>' + title + readingsMarkup(part,showPinyin) + '</dt><dd>'
+            + (meaning ? '<span>' + esc(meaning) + '</span>' : '')
+            + (part.note && !shortNote ? '<details class="study-word-note"><summary>Chú giải</summary><p>'
+              + esc(part.note) + '</p></details>' : '') + '</dd></div>';
+        }).join('') + '</dl>';
     }
 
     function renderResult(request,focus = false) {
       const {result} = request;
+      const remembered = new Map([...panel.querySelectorAll('[data-study-fold]')].map(item=>[item.dataset.studyFold,item.open]));
+      const fold = (id,label,html,open = false) => '<details class="study-fold" data-study-fold="' + id + '"'
+        + ((remembered.get(id) ?? open) ? ' open' : '') + '><summary>' + label + '</summary>' + html + '</details>';
       const machineLink = 'https://translate.google.com/?sl=zh-CN&tl=vi&op=translate&text=' + encodeURIComponent(result.text);
       const google = '<a class="study-fallback" rel="noopener noreferrer" target="_blank" href="'
         + esc(machineLink) + '">Dịch bằng Google ↗</a>';
       const translate = window.Translator?.create
         ? '<button type="button" class="study-translate" data-study-action="translate">Dịch tại chỗ</button>' : '';
-      panel.innerHTML = '<div class="study-lookup-head"><h2 id="study-lookup-title" tabindex="-1" lang="zh-CN">'
-        + esc(result.text) + '</h2><button type="button" class="study-dismiss" data-study-action="close" aria-label="Đóng tra nhanh">×</button></div>'
-        + (result.py ? '<p class="study-py" lang="zh-Latn">' + esc(result.py) + '</p>' : '')
-        + (result.meaning ? '<p class="study-meaning">' + esc(result.meaning) + '</p>' : '<p class="study-meaning" hidden></p>')
-        + (result.hsk ? '<p class="study-context">Nghĩa từ điển · HSK ' + esc(result.hsk)
+      const list = result.isSentence || result.parts.length > 1;
+      const partList = list ? rowsMarkup(result.parts,'Nghĩa từng từ') : '';
+      const mainMeaning = !list && result.meaning ? '<p class="study-meaning">' + esc(briefMeaning(result.meaning)) + '</p>' : '';
+      const letters = result.characters.length > 1 && result.characters.some(row=>row.hv || row.meaning)
+        ? fold('letters',result.authoredCharacters ? 'Từng chữ trong cụm' : 'Âm và nghĩa riêng của từng chữ',
+          rowsMarkup(result.characters,'Nghĩa từng chữ',false),result.authoredCharacters || (!list && !result.meaning)) : '';
+      const note = result.direct?.note ? fold('note','Cách dùng', '<p class="study-context">' + esc(result.direct.note) + '</p>') : '';
+      const sentence = result.meaning && list
+        ? fold('sentence',result.isSentence ? 'Dịch cả câu' : 'Nghĩa cả cụm',
+          '<p class="study-translation-result">' + esc(result.meaning) + '</p>')
+        : !result.meaning ? fold('sentence','Dịch cả đoạn',
+          '<div class="study-translation-actions">' + translate + google + '</div>'
+            + '<p class="study-translation-result" hidden></p>',
+          !result.parts.some(part=>part.meaning)) : '';
+      panel.innerHTML = '<div class="study-lookup-head"><div><h2 id="study-lookup-title" tabindex="-1" lang="zh-CN">'
+        + esc(result.text) + '</h2>'
+        + (result.hv || (!result.isSentence && result.py) ? '<p class="study-head-readings">' + (result.hv ? '<small>Hán–Việt</small>' : '')
+          + readingsMarkup(result,!list) + '</p>' : '')
+        + '</div><button type="button" class="study-dismiss" data-study-action="close" aria-label="Đóng tra nhanh">×</button></div>'
+        + mainMeaning + partList + letters + note + sentence
+        + (result.hsk && !list ? '<p class="study-context">HSK ' + esc(result.hsk)
           + ' · <a href="#dictionary/hsk-all">CVDICT</a></p>' : '')
-        + (result.direct?.note ? '<p class="study-context">' + esc(result.direct.note) + '</p>' : '')
-        + (result.meaning ? '' : '<div class="study-translation-actions">' + translate + google + '</div>')
         + '<div class="study-lookup-actions"><button type="button" data-study-action="listen">Nghe</button>'
         + '<button type="button" data-study-action="save">Lưu vào sổ</button>'
         + (result.direct?.word ? '<button type="button" class="text-btn" data-study-card="' + esc(result.direct.word.han) + '">Thẻ từ</button>' : '') + '</div>'
-        + '<p class="study-lookup-status" role="status"></p>' + partsMarkup(result);
+        + '<p class="study-lookup-status" role="status"></p>';
       panel.hidden = false;
       place();
       if (focus) panel.querySelector('h2').focus({preventScroll:true});
@@ -257,21 +345,22 @@
       const source = location.origin + location.pathname + (scope.dataset.studySource || location.hash);
       const request = {scope,range,trigger,result,source};
       active = request;
+      panel.replaceChildren();
       renderResult(request,Boolean(trigger));
       host.onOpen?.(scope);
-      if (!result.meaning && lexicon && !lexicon.loaded) {
-        status('Đang tra thêm trong kho HSK…');
-        lexicon.load().then(() => {
+      const loads = [];
+      if (lexicon && !lexicon.loaded && (!result.meaning || result.parts.some(part=>!part.meaning))) loads.push(lexicon.load());
+      if (hanViet && !hanViet.loaded && result.characters.some(part=>!part.hv || !part.meaning)) loads.push(hanViet.load());
+      if (loads.length) {
+        status('Đang tra thêm…');
+        Promise.allSettled(loads).then(outcomes => {
           if (active !== request || request.translation || request.result.machine) return;
-          const updated = lookup(value,context);
-          if (!updated.meaning && !updated.parts.some(part => part.hsk)) {
-            status('Chọn cách dịch ở trên để dịch cả đoạn.');
+          if (outcomes.every(outcome=>outcome.status === 'rejected')) {
+            status('Kho tra mở rộng chưa tải được.');
             return;
           }
-          request.result = updated;
+          request.result = lookup(value,context);
           renderResult(request,panel.contains(document.activeElement));
-        }).catch(() => {
-          if (active === request && !request.translation) status('Kho HSK chưa tải được. Bạn có thể dịch bằng Google.');
         });
       }
     }
@@ -293,7 +382,7 @@
         if (!meaning || meaning === request.result.text) throw new Error('No Vietnamese translation returned');
         if (active !== request) return;
         Object.assign(request.result,{meaning,machine:true});
-        const output = panel.querySelector('.study-meaning');
+        const output = panel.querySelector('.study-translation-result');
         output.textContent = meaning;
         output.hidden = false;
         status('Bản dịch tự động trên thiết bị.');
@@ -335,9 +424,11 @@
         status('Đoạn này đã có trong Sổ kiến thức.');
         return;
       }
-      const entries = result.parts.filter(part => part.meaning).map(part => part.han + ' · ' + part.meaning);
+      const rows = result.authoredCharacters ? [...result.parts,...result.characters] : result.parts;
+      const entries = rows.filter(part => part.meaning).map(part => [part.han,part.hv,part.meaning].filter(Boolean).join(' · '));
       const credit = result.machine ? 'Bản dịch tự động trên thiết bị' : result.hsk ? 'Nghĩa từ điển CVDICT' : '';
-      const note = [long ? result.text : '',result.py,result.meaning,credit,result.direct?.note,...entries].filter(Boolean).join('\n');
+      const note = [long ? result.text : '',result.hv ? 'Hán–Việt · ' + result.hv : '',result.py,result.meaning,credit,
+        result.direct?.note,...entries].filter(Boolean).join('\n');
       const linked = [...new Set([result.direct,...result.parts].map(part => part?.word?.id).filter(Boolean))];
       try {
         window.HAN_KNOWLEDGE.addNote(knowledge,{title,type:'word',note,source,linked});
@@ -352,7 +443,7 @@
     }
 
     panel.addEventListener('mousedown',event => {
-      if (event.target.closest('button, a')) event.preventDefault();
+      if (event.target.closest('button, a, summary')) event.preventDefault();
     });
     panel.addEventListener('click',event => {
       const control = event.target.closest('button');

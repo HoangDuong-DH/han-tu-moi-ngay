@@ -1,6 +1,11 @@
-# Nội dung học · Bản 39, ngày 21/11/2026
+# Nội dung học · Bản 40, ngày 26/11/2026
 
 Mở [bài đọc](https://hoangduong-dh.github.io/han-tu-moi-ngay/#read) hoặc [PDF 122 trang](https://hoangduong-dh.github.io/han-tu-moi-ngay/#materials/book).
+
+## Bản 40 · Đọc Hán–Việt khi bôi đen
+
+- Hộp tra hiện nghĩa ngắn từng từ. Phần từng chữ chỉ rõ âm Hán–Việt và nghĩa, có chú giải theo ngữ cảnh cho bốn cụm trong bài Kiều và các chữ về tốt nghiệp.
+- Câu tra từ bài học dùng nghĩa đã chú giải cho chính câu đó. Bản dịch cả câu và dịch dự phòng nằm trong mục mở thêm. Ghi chú lưu vào sổ có cả âm Hán–Việt khi tra được.
 
 ## Bản 39 · Kho HSK 1–9 và dịch khi bôi đen
 

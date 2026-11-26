@@ -53,8 +53,10 @@
     const best = options.filter(row => row.meaning);
     const selected = best.length ? best : options;
     const levels = [...new Set(selected.flatMap(row => [...(row.standard.size ? row.standard : row.exam)]))];
+    const spellings = [...new Set(selected.map(row=>row.traditional).filter(Boolean))];
     return {
       han:form,
+      traditional:spellings.length === 1 ? spellings[0] : '',
       py:[...new Set(selected.map(row => row.py).filter(Boolean))].join(' / '),
       meaning:[...new Set(selected.map(row => row.meaning).filter(Boolean))].slice(0,3).join(' · '),
       hsk:levels.map(group).join(', ')

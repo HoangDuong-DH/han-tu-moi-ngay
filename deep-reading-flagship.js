@@ -9,6 +9,19 @@
       category: 'đối chiếu',
       search: ['tốt nghiệp tuất nghiệp thốt nhiên tất nghiệp hoàn tất tất niên', '毕业 畢業 卒业 卒業 生卒 無名小卒', 'bìyè zuye bat1 jip6 sotsugyō 졸업 조럽', 'phiên thiết 臧沒切 子聿切 倉沒切 trùng nữu'],
       credit: 'Viết lại từ bài khảo chữ của Ung Chu do bạn gửi.',
+      studyGlossary: [
+        [['畢業','毕业'],'bìyè','Tốt nghiệp.', '畢 là tất, như trong “hoàn tất”.', {
+          chunks:[2], characters:[['tất','hoàn tất'],['nghiệp','việc học']]
+        }],
+        [['卒業','卒业'],'zúyè','Học đến hết.', 'Thiều Chửu dẫn 卒業 dưới âm tuất với nghĩa trọn việc học. Tiếng Việt hiện nay quen gọi là “tốt nghiệp”.', {
+          chunks:[2], characters:[['tuất','xong, trọn'],['nghiệp','việc học']]
+        }],
+        [['復從卒業','复从卒业'],'fù cóng zúyè','Lại theo thầy học cho hết.', 'Người học trở lại theo Điền Vương Tôn, theo mạch kể trong Hán thư.', {
+          chunks:[1,1,2], characters:[['phục','lại'],['tòng','theo thầy'],['tuất','xong, trọn'],['nghiệp','việc học']]
+        }],
+        [['復','复'],'fù','Lại, trở lại.'],
+        [['從','从'],'cóng','Theo thầy.']
+      ],
       intro: [
         'Một người nhận bằng hôm nay có thể nhớ nhất giây phút tên mình được gọi. Hán thư nhớ Thi Thù theo một cách khác. Sử gia kể ông từng học Kinh Dịch với Điền Vương Tôn từ bé. Nhiều năm sau, khi thầy đã giữ chức Bác sĩ 博士, một chức giảng dạy kinh điển của triều đình, người học trò trở lại. Cả quãng trở về ấy gói trong bốn chữ 復從卒業.',
         'Đọc đến 卒業, người Việt gần như nghe luôn tiếng “tốt nghiệp”. Cái quen tai giúp ta đi qua đoạn khó nhất mà cũng dễ làm ta bỏ sót nó. Lúc Thi Thù theo thầy học cho xong, việc gì đã thật sự xong? Và vì sao hơn một thiên niên kỷ sau, người làm tự điển ở Hà Nội vẫn viết hai mặt chữ ấy bên chuyện đi thi lấy bằng?'

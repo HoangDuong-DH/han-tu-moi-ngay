@@ -15,10 +15,22 @@
       'Kim Vân Kiều truyện', 'chữ tình chữ hiếu', '隨機應變', '臨機応変', '不思議'
     ],
     studyGlossary: [
-      [['遇變從權', '遇变從權', '遇变从权'], 'yù biàn cóng quán', 'Gặp biến cố thì tùy hoàn cảnh mà chọn cách xử trí hợp lẽ.', 'Ngộ biến tòng quyền. 遇變 là gặp biến cố. 從權 là tùy tình thế mà ứng biến.'],
-      [['處常執經', '处常执经'], 'chǔ cháng zhí jīng', 'Gặp việc thường thì giữ phép tắc đã định.', 'Xử thường chấp kinh. 處常 nêu hoàn cảnh, 執經 nêu cách xử sự.'],
-      [['鐵面無私', '铁面无私'], 'tiě miàn wú sī', 'Cứng cỏi và công tâm, xử việc không thiên vị.', 'Thiết diện vô tư. 私 là tình riêng hoặc lợi riêng có thể làm lệch việc phân xử.'],
-      [['不可思議', '不可思议'], 'bù kě sī yì', 'Khó hình dung, khó lý giải hoặc khó tin.', 'Bất khả tư nghị. Trong kinh Duy Ma Cật, cụm này gọi sự giải thoát vượt ngoài suy nghĩ và lời bàn thông thường.'],
+      [['遇變從權', '遇变從權', '遇变从权'], 'yù biàn cóng quán', 'Gặp biến cố thì tùy hoàn cảnh mà chọn cách xử trí hợp lẽ.',
+        'Vế đầu nêu tình thế. Vế sau nêu cách xử trí.', {
+          chunks:[2,2], characters:[['ngộ','gặp phải'],['biến','biến cố'],['tòng','theo'],['quyền','cách ứng biến hợp lẽ']]
+        }],
+      [['處常執經', '处常执经'], 'chǔ cháng zhí jīng', 'Gặp việc thường thì giữ phép tắc đã định.',
+        'Vế đầu nêu hoàn cảnh. Vế sau nói giữ phép nào.', {
+          chunks:[2,2], characters:[['xử','ở vào, đối diện'],['thường','việc thường'],['chấp','giữ lấy'],['kinh','phép tắc thường theo']]
+        }],
+      [['鐵面無私', '铁面无私'], 'tiě miàn wú sī', 'Cứng cỏi và công tâm, xử việc không thiên vị.',
+        '“Mặt sắt” ví người xử việc khó lay chuyển. Vô tư ở đây là không thiên vị.', {
+          chunks:[2,2], characters:[['thiết','sắt'],['diện','mặt'],['vô','không có'],['tư','tình riêng, lợi riêng']]
+        }],
+      [['不可思議', '不可思议'], 'bù kě sī yì', 'Khó hình dung, khó lý giải hoặc khó tin.',
+        '不可 phủ định cả 思議. Trong kinh Duy Ma Cật, cụm này nói đến điều vượt ngoài sức suy bàn.', {
+          chunks:[2,2], characters:[['bất','không'],['khả','có thể'],['tư','suy nghĩ'],['nghị','bàn luận']]
+        }],
       [['處常執經，遇變從權', '处常执经，遇变从权'], 'chǔ cháng zhí jīng, yù biàn cóng quán', 'Gặp việc thường thì giữ phép tắc, gặp biến cố thì ứng biến cho hợp lẽ.'],
       [['遇變', '遇变'], 'yù biàn', 'Gặp biến cố.'],
       [['從權', '从权'], 'cóng quán', 'Tùy tình thế mà ứng biến cho hợp lẽ.'],
@@ -26,7 +38,13 @@
       [['執經', '执经'], 'zhí jīng', 'Giữ phép tắc, theo lẽ thường.'],
       [['鐵面', '铁面'], 'tiě miàn', 'Mặt sắt, hình ảnh chỉ thái độ nghiêm và khó lay chuyển.'],
       [['無私', '无私'], 'wú sī', 'Không thiên vị hay vì lợi riêng.'],
+      [['不可'], 'bù kě', 'Không thể.'],
       [['思議', '思议'], 'sī yì', 'Suy nghĩ và bàn luận.'],
+      [['做事'], 'zuòshì', 'làm việc, xử lý việc'],
+      [['來求情', '来求情'], 'lái qiúqíng', 'đến xin nương tay'],
+      [['求情'], 'qiúqíng', 'xin giảm nhẹ cho ai'],
+      [['也沒用', '也没用'], 'yě méi yòng', 'cũng vô ích'],
+      [['沒用', '没用'], 'méi yòng', 'vô ích, không có tác dụng'],
       [['隨機應變', '随机应变'], 'suí jī yìng biàn', 'Linh hoạt xử lý khi tình thế thay đổi.', 'Nhấn vào sự xoay xở tùy hoàn cảnh.'],
       [['按規定辦事', '按规定办事'], 'àn guīdìng bànshì', 'Giải quyết công việc theo quy định.'],
       [['所捨者一身，所全者重大', '所舍者一身，所全者重大'], 'suǒ shě zhě yī shēn, suǒ quán zhě zhòngdà', 'Cái phải hi sinh là một thân mình, điều giữ được thì hệ trọng.', 'Lời Kiều nói với cha trong hồi 4 Kim Vân Kiều truyện.'],

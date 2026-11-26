@@ -19,6 +19,22 @@ Bản ghép `hsk-lexicon.json` được cung cấp theo CC BY-SA 4.0. Thông bá
 
 Nghĩa CVDICT có hỗ trợ dịch bằng AI và được tác giả hiệu đính một phần. Mỗi dòng giữ tối đa ba mục nghĩa từ nguồn, với ưu tiên cách đọc và dạng chữ phù hợp. Khi CVDICT ghi rõ cách đọc tương đương hoặc chỉ có một ứng viên phù hợp về thanh nhẹ hay biến điệu của 一 và 不, bản ghép dùng nghĩa nguồn cho cách đọc đó. Trong 12.524 dòng, 85 dòng chưa có nghĩa tiếng Việt phù hợp và 12 dòng chưa có dạng phồn thể được xác nhận. Các giá trị này để trống.
 
+## Âm và nghĩa của từng chữ
+
+`study-hanviet.json` ghép bảng [Hán Việt Pinyin của Phong Phan](https://github.com/ph0ngp/hanviet-pinyin-wordlist/tree/b9923df92c8b55f013001390e37cddd35e986dc1) với các mục một chữ trong CVDICT đã ghi nguồn ở trên. Bản ghép dùng lại đối chiếu phồn thể và giản thể từ CVDICT, chuyển pinyin có số sang dấu thanh và giữ tối đa hai nghĩa riêng mỗi chữ cho từng cách đọc. Các nghĩa riêng ấy có thể khác nghĩa của từ ghép. Phần chú giải theo bài Kiều và bài tốt nghiệp được biên soạn riêng.
+
+Bản ghép `study-hanviet.json` được cung cấp theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bảng âm Hán Việt dùng lại [giấy phép MIT](https://github.com/ph0ngp/hanviet-pinyin-wordlist/blob/b9923df92c8b55f013001390e37cddd35e986dc1/LICENSE) sau.
+
+```text
+Copyright (c) 2024 Phong Phan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ## Giấy phép MIT của bản phiên chép chuẩn 2021
 
 ```text
