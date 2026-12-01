@@ -1,6 +1,11 @@
-# Nội dung học · Bản 41, ngày 26/11/2026
+# Nội dung học · Bản 42, ngày 01/12/2026
 
 Mở [bài đọc](https://hoangduong-dh.github.io/han-tu-moi-ngay/#read) hoặc [PDF 122 trang](https://hoangduong-dh.github.io/han-tu-moi-ngay/#materials/book).
+
+## Bản 42 · Ôn từ vựng Bài 1–7
+
+- Bộ ôn lấy 108 mục từ của bảy bài đầu. Mỗi lượt trộn có tám câu luyện mặt chữ, nghĩa và pinyin. Có phần nghe, ôn lại câu sai và danh sách từ mở theo từng bài. [Mở bộ ôn Bài 1–7](https://hoangduong-dh.github.io/han-tu-moi-ngay/#hsk2/1-7)
+- Các lượt ôn dùng chung kết quả với bài học. Hộp đáp án có ví dụ ngắn và âm Hán–Việt khi kho tra xác định được cách đọc.
 
 ## Bản 41 · Bài 7 và 8 của HSK 2
 
