@@ -25,7 +25,7 @@
   function plan(u){let value;try{value=JSON.parse(knowledge().drafts[key(u.id)]?.text||'{}');}catch{value={};}return clean(value,u.words.length);}
   function save(u,p){K.saveDraft(knowledge(),key(u.id),JSON.stringify(clean(p,u.words.length)),[],false);host.save();}
   const go=hash=>{if(location.hash===hash){route(hash.split('/').slice(1));}else location.hash=hash;};
-  const title=u=>labels[u.id-1];
+  const title=u=>u.topic||labels[u.id-1];
   function counts(u){const p=plan(u);return Number(p.wordsDone)+Number(p.patternsDone)+Number(p.rounds>0);}
   function recommended(){const recent=D.units.filter(u=>knowledge().drafts[key(u.id)]).sort((a,b)=>(knowledge().drafts[key(b.id)]?.updated||0)-(knowledge().drafts[key(a.id)]?.updated||0));return recent.find(u=>counts(u)<3)||D.units.find(u=>counts(u)<3)||D.units[0];}
   const caption=p=>p.stage==='patterns'?'Mẫu câu '+(p.pattern+1)+'/3':p.stage==='guided'?'Lượt luyện tổng hợp':'Từ '+(p.word+1);

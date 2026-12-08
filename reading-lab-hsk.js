@@ -1,5 +1,5 @@
 (() => {
- 'use strict';const h=window.HAN_READING_LAB.hsk;
+ 'use strict';const L=window.HAN_READING_LAB,h=L.hsk;
  const a=(seg,py,vn,chunks,explain,patterns=[])=>[seg,chunks,explain,patterns,{py,vn}];
  h(1,'Đến ga, được đón rồi tìm chỗ ở','Theo người đón, thời điểm đến và điều chưa được xác nhận về khách sạn.',[
  a('我|昨天|晚上|到|北京|了@change|。','Wǒ zuótiān wǎnshang dào Běijīng le.','Tôi đến Bắc Kinh tối hôm qua.',[['我','Ai?','Người kể.'],['昨天晚上','Khi nào?','Tối qua, làm mốc cho việc đến.'],['到北京了','Đã có tình huống gì?','Đã tới Bắc Kinh; 了 cuối câu xác nhận mốc đến trong lời kể.']],'Không lấy 今天 ở câu sau để trả lời thời điểm đến. Mỗi mốc thời gian gắn với động tác gần nó.',['le','time']),
@@ -42,7 +42,6 @@
  a('中午|我们|吃|了@aspect|鱼|、|肉|什么的|。','Zhōngwǔ wǒmen chī le yú, ròu shénme de.','Trưa chúng tôi ăn cá, thịt và những món tương tự.',[['中午我们吃了','Ai làm gì khi nào?','Nhóm ăn vào buổi trưa.'],['鱼肉什么的','Ăn những gì?','Nêu cá, thịt làm ví dụ rồi để mở danh sách bằng 什么的.']],'Văn bản chưa nêu các món khác là gì. Không thêm bánh sinh nhật vào câu trả lời chỉ vì đang kể sinh nhật.',['hsk2:g:6:2']),
  a('吃完|饭|，|她|想|出去|玩|，|我|想|在@place|家|舒舒服服|地@adverb|休息|。','Chīwán fàn, tā xiǎng chūqù wán, wǒ xiǎng zài jiā shūshūfúfú de xiūxi.','Ăn xong, em muốn ra ngoài chơi, còn tôi muốn nghỉ thoải mái ở nhà.',[['吃完饭','Mốc sau bữa ăn','完 nêu kết quả xong; 饭 là đối tượng ăn.'],['她想出去玩','Ý muốn em','出去 rời khỏi nhà theo điểm nhìn trong cảnh; 玩 là mục đích.'],['我想在家舒舒服服地休息','Ý muốn người kể','在家 là nơi, 舒舒服服地 là cách nghỉ.']],'Hai vế đổi chủ ngữ rõ ràng 她 / 我. Cả hai còn nằm sau 想 nên chưa xác nhận ai đã ra ngoài hoặc đã ngủ.',['hsk2:g:3:1','hsk2:g:6:3','modals'])
  ],'Mẫu 给 / 送 + người + vật nối từ cũ với món quà; 想 giữ hai lựa chọn ở mức dự định. Phân biệt địa điểm 在家 và cách thức 舒舒服服地.',[['她高兴地打开了礼物。','Tā gāoxìng de dǎkāi le lǐwù.','Em vui vẻ mở quà.'],['这是她的礼物。','Zhè shì tā de lǐwù.','Đây là quà của em.'],'地 gắn cách làm với động từ; 的 nối quan hệ với danh từ. Cùng âm de không thay được chữ theo cảm tính.']);
- const L=window.HAN_READING_LAB;
  const spot=(ref,py,meaning,kind,note,links)=>L.term(ref,py,meaning,kind,note,links);
  spot('星期六@hsk7','xīngqīliù','thứ Bảy','Mốc thời gian','星期六 đứng cạnh 早上 để chỉ buổi sáng của ngày thứ Bảy.',['星期','六']);
  spot('小林@hsk7','Xiǎolín','Tiểu Lâm','Tên người','Tên gọi thân mật của người bạn đi tập cùng.');
@@ -117,6 +116,13 @@
 
  // Keep comprehension prompts within what the revised passage actually establishes.
  const units=window.HAN_HSK2.units;
+ for(const u of units){
+  const p=u.passage;
+  if(!p.lines)continue;
+  for(const w of u.words)L.term(w.han+'@hsk'+u.id,w.pinyin,w.meaning,'Từ bài '+u.id,w.study.usage,[w.han]);
+  for(const t of p.terms)L.term(...t);
+  h(u.id,p.title,p.goal,p.lines.map(l=>a(l.seg,l.py,l.vn,l.chunks,l.explain,l.patterns)),p.connection,p.contrast);
+ }
  units.find(u=>u.id===2).passage.questions.find(q=>q.id==='hsk2:p:2:3').why='Lời đáp “不是，是明天的” sửa ngày trên vé thành ngày mai; 的 lược 电影票 đã có trong câu hỏi.';
  units.find(u=>u.id===5).passage.questions.find(q=>q.id==='hsk2:p:5:1').prompt='Người kể chuẩn bị gì cho người bạn?';
  const six=units.find(u=>u.id===6),spell=s=>s.replaceAll('shūshufúfú','shūshūfúfú');

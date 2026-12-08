@@ -1,6 +1,13 @@
-# Nội dung học · Bản 42, ngày 01/12/2026
+# Nội dung học · Bản 43, ngày 08/12/2026
 
 Mở [bài đọc](https://hoangduong-dh.github.io/han-tu-moi-ngay/#read) hoặc [PDF 122 trang](https://hoangduong-dh.github.io/han-tu-moi-ngay/#materials/book).
+
+## Bản 43 · Bài 9–11 của HSK 2
+
+- Bài 9 dùng 没有 để so sánh, dùng 离 để đo từ mốc và nói một việc kéo dài bao lâu. [Học Bài 9](https://hoangduong-dh.github.io/han-tu-moi-ngay/#hsk2/9)
+- Bài 10 đặt điều cần bàn lên đầu câu, hỏi chọn với 还是 và báo việc sắp đến bằng 就要…了. [Học Bài 10](https://hoangduong-dh.github.io/han-tu-moi-ngay/#hsk2/10)
+- Bài 11 dùng 着 để tả trạng thái, đặt tân ngữ và hỏi về trạng thái ấy, rồi dùng 最 để xếp theo sở thích hoặc mức độ. [Học Bài 11](https://hoangduong-dh.github.io/han-tu-moi-ngay/#hsk2/11)
+- Ba bài thêm 40 mục từ theo ngữ cảnh với 80 ví dụ, 9 điểm ngữ pháp, 27 bài tập cấu trúc và 9 câu nghe–đọc. Có 19 đoạn câu được tách theo từ và theo cụm. Đoạn đọc và bài tập do web biên soạn, bám trang in 73–101 của 新HSK教程2. [Mục lục giáo trình](https://documents.manchester.ac.uk/display.aspx?DocID=81149#page=4)
 
 ## Bản 42 · Ôn từ vựng Bài 1–7
 

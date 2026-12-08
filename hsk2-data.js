@@ -327,10 +327,17 @@ function registerLesson(lesson) {
   const questions = unit.passage.questions.map(([prompt,answer,distractors,why],index) =>
     ({id:'hsk2:p:'+id+':'+(index+1),lesson:id,type:'choice',
       prompt,answer,options:[answer,...distractors],why,facet:index===2?'inference':'meaning'}));
-  return {...unit,id,words,grammar,exercises,passage:{...unit.passage,questions}};
+  const passage={...unit.passage,questions};
+  if(passage.lines){
+    passage.han=passage.lines.map(l=>l.seg.split('|').map(key=>key.split('@')[0]).join('')).join('');
+    passage.py=passage.lines.map(l=>l.py).join(' ');
+    passage.vn=passage.lines.map(l=>l.vn).join(' ');
+  }
+  return {...unit,id,words,grammar,exercises,passage};
 }
 
-D.units.push(registerLesson(seven),registerLesson(eight));
+const continuation=window.makeHanHsk2Continuation(lessonWord,lessonPattern);
+D.units.push(...[seven,eight,...continuation].map(registerLesson));
 D.title='HSK 2 · Bài 1–'+D.units.length;
 D.scopeAssumption='Theo thứ tự bài 1–'+D.units.length+' trong 新HSK教程2.';
 D.wordCount=D.units.reduce((count,u)=>count+u.words.length,0);
@@ -348,7 +355,20 @@ if(window.HAN_CHARACTER_GRAPH_DATA)Object.assign(window.HAN_CHARACTER_GRAPH_DATA
   妻:['qī','thê','Vợ, như trong 妻子.'],
   丈:['zhàng','trượng','Chữ đầu của 丈夫. Trong cách dùng khác có thể là đơn vị đo dài.'],
   夫:['fū','phu','Chồng hay người đàn ông. Đọc nhẹ fu trong 丈夫.'],
-  馆:['guǎn','quán','Nơi phục vụ một việc, như 饭馆 quán ăn.']
+  馆:['guǎn','quán','Nơi phục vụ một việc, như 饭馆 quán ăn.'],
+  坏:['huài','hoại','Hỏng, như 手机坏了. Dạng phồn thể 壞.'],
+  咖:['kā','ca','Chữ ghi âm đầu của 咖啡 cà phê.'],
+  啡:['fēi','phê','Chữ ghi âm sau của 咖啡 cà phê.'],
+  离:['lí','ly','Cách một mốc về nơi hoặc thời gian, như 离学校很近. Dạng phồn thể 離.'],
+  近:['jìn','cận','Gần. Cùng âm jìn với 进 đi vào.'],
+  周:['zhōu','chu','Một tuần trong 两周. Gặp trong 周末 cuối tuần.'],
+  考:['kǎo','khảo','Thi, kiểm tra. Dùng 考汉语 để nêu môn thi.'],
+  笑:['xiào','tiếu','Cười, mỉm cười.'],
+  头:['tóu','đầu','Đầu, như 头疼 đau đầu. Dạng phồn thể 頭.'],
+  疼:['téng','đông','Đau. Có 疒, thường gặp ở nhóm chữ nói về bệnh hoặc đau.'],
+  着:['zhe','trước','Trợ từ đọc nhẹ trong 开着. Có cách đọc khác, như zháo trong 着急.'],
+  最:['zuì','tối','Nhất. Đứng trước tiêu chí trong 最便宜 hoặc 最喜欢.'],
+  体:['tǐ','thể','Thân thể hoặc hình thể. Dạng phồn thể 體.']
 });
 
 const list=window.HAN_DATA.words;

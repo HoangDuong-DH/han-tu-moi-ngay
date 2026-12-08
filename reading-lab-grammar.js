@@ -207,6 +207,9 @@
   'Giữ hai câu hỏi khi đọc. Điều gì dễ làm ta chờ một kết quả khác, và kết quả nào thật sự xảy ra? Với hai chủ thể khác nhau, câu dễ theo dõi khi mỗi vế nêu rõ người làm.',
   'Có thể lược một trong hai từ nối khi ý đã rõ. Dùng 虽然…但是… cho chuyển ý, dùng 因为…所以… cho nguyên nhân thuận với kết quả. Từ phủ định trong vế nào chỉ đổi thông tin của vế đó.',
   ['虽然这份礼物不贵，但是我很喜欢。','Suīrán zhè fèn lǐwù bú guì, dànshì wǒ hěn xǐhuan.','Dù món quà không đắt, tôi rất thích.','Điểm nhấn ở sở thích của người nhận, sau khi đã thừa nhận chuyện giá.'],['虽然','但是','记得','生日','礼物']);
+ for(const u of window.HAN_HSK2.units)for(const g of u.grammar){
+  if(g.reader)d(g.id,...g.reader);
+ }
  const repeated=L.grammar.get('hsk2:g:6:1');
  repeated.pronunciation={note:'Pinyin ở đây dùng dạng ghi shūshūfúfú và gāogāoxìngxìng của 新华拼写词典. Nhịp nói và cách đọc nhẹ có thể khác; không suy rằng mọi dạng AABB đều giữ hoặc đổi thanh giống nhau.',url:'https://pinyin.info/readings/xinhua_pinxie_cidian/b05_adjectives.html',title:'新华拼写词典 · mục AABB (bản trích được nhà xuất bản cho phép)'};
 })();

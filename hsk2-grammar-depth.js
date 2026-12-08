@@ -98,6 +98,9 @@
   ['这家饭馆不大，但是菜很好吃。','Zhè jiā fànguǎn bú dà, dànshì cài hěn hǎochī.','Quán ăn này nhỏ nhưng món ăn rất ngon.'],
   'Trong 虽然我来得晚，但是电影还没开始, điều gì trái với kỳ vọng?','Người kể đến muộn mà phim vẫn chưa bắt đầu',['Người kể đến muộn mà phim vẫn chưa bắt đầu','Phim đã chiếu từ trước khi người kể đến','Đến muộn làm bộ phim bị hủy','Người kể đã xem phim xong'],'虽然 giữ sự thật là đến muộn. 但是 đưa tình huống chưa bắt đầu vào sau, trái với lo lắng thường có khi đến muộn.');
  const D=window.HAN_HSK2;
+ for(const u of D.units)for(const [index,g] of u.grammar.entries()){
+  if(g.depth)notes.push({...g.depth,id:u.id+':'+(index+1)});
+ }
  for(const n of notes){const [uid,pos]=n.id.split(':').map(Number),u=D.units.find(u=>u.id===uid);if(!u)continue;const g=u.grammar[pos-1];g.depth=n;u.exercises.push({id:'hsk2:q:depth:'+n.id,lesson:uid,type:'choice',concept:g.id,...n.check,facet:'syntax'});}
  D.exerciseCount=D.units.reduce((n,u)=>n+u.exercises.length,0);
  window.HAN_GRAMMAR_DEPTH={notes,render(g,esc,audio){const n=g.depth;return `<section class="depth-study"><h3>Khi nào dùng?</h3><p>${esc(n.when)}</p><h3>Vì sao câu có nghĩa ấy?</h3><p>${esc(n.reason)}</p><div class="depth-cases">${n.examples.map(e=>window.HAN_DEPTH_UI.example(e,esc,audio)).join('')}</div><div class="depth-error"><h3>Chỗ dễ áp dụng sai</h3><p>${esc(n.error)}</p></div><p class="tiny muted">Ví dụ và câu hỏi đối chiếu tự biên soạn theo điểm ngữ pháp của bài.</p></section>`;}};
