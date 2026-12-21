@@ -26,7 +26,7 @@
  };
  const skillNames={meaning:'Chữ → nghĩa',recognition:'Nghĩa → chữ',reading:'Chữ → pinyin',listening:'Nghe → chữ',self:'Tự ôn thẻ',sentence:'Xếp câu',context:'Tình huống',numbers:'Số & giờ',usage:'Từ đích trong câu'};
  const emptyStore=()=>({version:1,words:{},skills:{},sessions:[],lastSeen:null,learning:E.blank(),investigations:window.HAN_INVESTIGATION.blank(),knowledge:K.blank(),reading:window.HAN_READER.blank(),study:window.HAN_STUDY.blank()});
- let learningUI,playUI,clozeUI,arcadeUI,teaUI,investigationUI,practiceUI,knowledgeUI,readerUI,pathsUI,reviewUI,wordlabUI,studyUI,hsk2UI,materialsUI,sentenceReaderUI,vocabularyFamiliesUI,deepReadingUI,studyLookup,learningActive=false;
+ let learningUI,playUI,clozeUI,arcadeUI,teaUI,investigationUI,practiceUI,knowledgeUI,readerUI,pathsUI,reviewUI,wordlabUI,studyUI,hsk2UI,examVocabUI,materialsUI,sentenceReaderUI,vocabularyFamiliesUI,deepReadingUI,studyLookup,learningActive=false;
  let storageOK=true;
  function validateStore(d){
   if(!d||d.version!==1||typeof d.words!=='object'||Array.isArray(d.words)||!d.words)throw Error('Tệp không đúng định dạng sổ ôn.');
@@ -110,7 +110,7 @@
  }
  function renderRoute(){
   studyLookup?.close(true);
-  learningUI?.cancel();playUI?.cancel();clozeUI?.cancel();arcadeUI?.cancel();teaUI?.cancel();investigationUI?.cancel();practiceUI?.cancel();knowledgeUI?.cancel();readerUI?.cancel();reviewUI?.cancel();wordlabUI?.cancel();hsk2UI?.cancel();materialsUI?.cancel();if($('#word-dialog').open)$('#word-dialog').close();
+  learningUI?.cancel();playUI?.cancel();clozeUI?.cancel();arcadeUI?.cancel();teaUI?.cancel();investigationUI?.cancel();practiceUI?.cancel();knowledgeUI?.cancel();readerUI?.cancel();reviewUI?.cancel();wordlabUI?.cancel();hsk2UI?.cancel();examVocabUI?.cancel();materialsUI?.cancel();if($('#word-dialog').open)$('#word-dialog').close();
   route=location.hash.slice(1)||'learn';session=null;
   const routeParts=route.split('/');
   const legacyEdition=routeParts[0]==='essay'&&routeParts.length===2
@@ -123,7 +123,7 @@
   if(route==='hsk2/progress'||route==='review/progress'||['knowledge','notebook','progress','wordlab/report','review/report'].includes(route))navGroup='study-progress';
   else if(isReading)navGroup='read';
   else if(route.startsWith('dictionary')||route.startsWith('vocabulary'))navGroup='dictionary';
-  else if(route==='learn'||route==='home'||(route.startsWith('hsk2')&&!route.startsWith('hsk2/all/')))navGroup='learn';
+  else if(route==='learn'||route==='home'||(route.startsWith('hsk2')&&!route.startsWith('hsk2/all/'))||routeParts[0]==='exam-vocab')navGroup='learn';
   $$('[data-nav]').forEach(a=>{const active=a.dataset.nav===navGroup;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(deepRoute||legacyEdition){deepReadingUI.route(legacyEdition?[legacyEdition.id]:routeParts.slice(1));return;}
   if(route==='home'||route==='learn'){hsk2UI.route([]);return;}
@@ -134,6 +134,7 @@
   if(route==='syntax'||route.startsWith('syntax/')){sentenceReaderUI.route(route.split('/').slice(1),'syntax');return;}
   if(route.startsWith('essay-practice/')){readerUI.quiz(route.split('/')[1]);return;}
   if(route==='materials'||route.startsWith('materials/')){materialsUI.route(route.split('/').slice(1));return;}
+  if(routeParts[0]==='exam-vocab'&&examVocabUI){examVocabUI.route(routeParts.slice(1));return;}
   if(route==='hsk2'||route.startsWith('hsk2/')){hsk2UI.route(route.split('/').slice(1));return;}
   if(route==='dictionary/hsk-all'){
    window.HAN_HSK_LEXICON.open({setHTML:html=>{app.innerHTML=html;},esc,speak});
@@ -412,6 +413,7 @@
   finish:(correct,total)=>{db.sessions.push({mode:'cloze',time:Date.now(),correct,total});db.sessions=db.sessions.slice(-100);save();}
  });
  hsk2UI=window.createHanHsk2({words,esc,db:()=>db,save,shuffle,speak,voiceStatus,mount:html=>{app.innerHTML=html;}});
+ examVocabUI=window.createHanExamVocabulary?.({root:app,words,esc,db:()=>db,save,speak});
  window.addEventListener('hashchange',()=>{lastAction=0;renderRoute();});
  window.HAN_APP={getWords:()=>words,cn,pyNumber,normalNumber,makeNumbers,validateStore,getProgress:()=>JSON.parse(JSON.stringify(db))};
  renderRoute();

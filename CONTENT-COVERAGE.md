@@ -1,6 +1,11 @@
-# Nội dung học · Bản 43, ngày 08/12/2026
+# Nội dung học · Bản 44
 
 Mở [bài đọc](https://hoangduong-dh.github.io/han-tu-moi-ngay/#read) hoặc [PDF 122 trang](https://hoangduong-dh.github.io/han-tu-moi-ngay/#materials/book).
+
+## Bản 44 · Ôn thi từ vựng HSK 1–2
+
+- Kho ôn có 500 mục theo số thứ tự của đề cương HSK 3.0 tháng 11/2025, gồm 300 mục HSK 1 và 200 mục mới của HSK 2. Các cách dùng mở rộng của 多、给、好、那 có câu luyện riêng. [Đề cương CTI](https://www.chinesetest.cn/syllabus)
+- Mỗi mục có hai câu tự biên soạn. Lượt 12 câu ưu tiên mục chưa luyện, kết hợp điền từ, gõ Hán tự, pinyin, chọn nghĩa và nghe. Mỗi từ sai có một câu khác ở cuối lượt. Danh sách tra có bộ lọc chủ đề và âm Hán–Việt từng chữ khi kho xác định được. [Mở bộ ôn](https://hoangduong-dh.github.io/han-tu-moi-ngay/#exam-vocab)
 
 ## Bản 43 · Bài 9–11 của HSK 2
 
