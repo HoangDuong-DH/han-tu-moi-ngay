@@ -20,7 +20,29 @@
     const known=new Set(host.words.map(w=>w.han));
     const state=()=>host.db().knowledge;
     const url=(level='all',view='')=>'#exam-vocab'+(level==='all'&&!view?'':'/'+level+(view?'/'+view:''));
-    const slot=(level,mode)=>'exam-vocab:draft:'+level+':'+mode;
+    const sizeKey='han-exam-quick-size';
+    let size=5;
+    try{
+      const stored=Number(window.localStorage.getItem(sizeKey));
+      if(V.sizes.includes(stored))size=stored;
+    }catch{}
+    const slot=(level,mode)=>'exam-vocab:draft:'+level+':'+mode+(mode==='quick'&&size!==5?':'+size:'');
+    function sizePicker(){
+      return `<div class="quick-size" role="group" aria-label="Số câu mỗi lượt">
+        ${V.sizes.map(n=>`<button type="button" id="quick-size-${n}" aria-pressed="${n===size}">${n} câu</button>`).join('')}
+      </div>`;
+    }
+    function bindSize(level,onDashboard=false){
+      for(const n of V.sizes){
+        root.querySelector('#quick-size-'+n)?.addEventListener('click',()=>{
+          if(n===size)return;
+          size=n;
+          try{window.localStorage.setItem(sizeKey,String(n));}catch{}
+          if(onDashboard)dashboard(level);
+          else start(level,'quick');
+        });
+      }
+    }
     const source=()=>`<details class="exam-source"><summary>Phạm vi ôn và nguồn</summary>
       <p>Đề cương HSK 3.0 công bố tháng 11/2025 có 300 mục ở HSK 1 và 200 mục mới ở HSK 2. Bốn mục 多、给、好、那 có thêm cách dùng ở cấp 2 và được luyện riêng. Ví dụ tiếng Trung và lời giải tiếng Việt do web biên soạn.</p>
       <p><a href="${syllabus}" target="_blank" rel="noopener noreferrer">Đề cương của Chinese Testing International ↗</a></p>
@@ -63,7 +85,8 @@
         <section class="exam-start" aria-labelledby="exam-start-title">
           <div><h2 id="exam-start-title">Trắc nghiệm nhanh</h2>
           <p>Nhìn chữ Hán, chọn nghĩa tiếng Việt. Đúng thì tự qua câu.</p>
-          ${activityLink(level,'quick',resume?'Làm tiếp lượt đang dở →':'Bắt đầu 5 câu →','exam-primary')}</div>
+          ${sizePicker()}
+          ${activityLink(level,'quick',resume?`Làm tiếp lượt đang dở · ${pending.index+1}/${pending.base} →`:`Bắt đầu ${size} câu →`,'exam-primary')}</div>
           <div class="exam-coverage">
             <label for="exam-coverage">Đã luyện <strong>${stats.seen.size}/${entries.length}</strong> mục</label>
             <progress id="exam-coverage" value="${stats.seen.size}" max="${entries.length}"></progress>
@@ -75,6 +98,7 @@
           ${activityLink(level,'repair',`<strong>Làm lại từ sai <span aria-hidden="true">→</span></strong><small>${stats.mistakes.size?stats.mistakes.size+' mục cần sửa':'Xem lại những mục bị sai trong lượt luyện'}</small>`,'exam-menu-link')}
           <a href="${url(level,'words')}"><strong>Tra toàn bộ từ <span aria-hidden="true">→</span></strong><small>Tìm theo chữ, pinyin, nghĩa hoặc chủ đề</small></a>
         </div>${activityLink(level,'round','Luyện tổng hợp · 12 câu nghe, đọc và gõ chữ')}${source()}`,true);
+      bindSize(level,true);
     }
 
     function wordLine(w){
@@ -185,7 +209,7 @@
     }
 
     function saveRound(round,level){
-      K.saveDraft(state(),slot(level,round.mode),JSON.stringify(round),[],false);
+      K.saveDraft(state(),slot(level,round.mode),V.serialize(round),[],false);
       host.save();
     }
 
@@ -202,7 +226,7 @@
         finished();
         return;
       }
-      const items=practice||V.plan(entries,mode,V.progress(state(),entries));
+      const items=practice||V.plan(entries,mode,V.progress(state(),entries),Date.now(),size);
       if(!items.length){
         render(`${back(level)}<header class="exam-title"><h1 tabindex="-1">Chưa có từ cần sửa</h1>
           <p>Mục này sẽ hiện những từ bạn trả lời sai khi làm bài.</p></header>
@@ -263,7 +287,8 @@
           <b>${right?'✓':wrong?'✕':'ABCD'[i]}</b><span>${esc(c.label)}</span></button>`;
       }).join('');
       render(`<section class="exam-quick">
-        <div class="quick-top">${back(level)}<span>${level==='all'?'HSK 1–2':'HSK '+level} · ${index+1}/${round.base}</span></div>
+        <div class="quick-top">${back(level)}<span>${round.items[index].retry?'Ôn từ sai':level==='all'?'HSK 1–2':'HSK '+level} · ${index+1}/${round.base}</span></div>
+        ${round.items[index].retry?'':sizePicker()}
         <progress class="exam-round-progress" value="${index+Number(!!answer)}" max="${round.base}" aria-label="Tiến độ"></progress>
         <h1 tabindex="-1">Chọn nghĩa đúng</h1>
         <div class="quick-word" lang="zh-CN">${esc(q.word.han)}</div>
@@ -273,6 +298,7 @@
           ${auto?'':`<button class="exam-primary" id="exam-next" type="button">${end?'Xem kết quả':'Câu tiếp'} →</button>`}
           ${!answer.ok?`<p class="exam-muted">${esc(q.frame.vn)}</p>`:''}`:''}
       </section>`,!answer);
+      bindSize(level);
       function advance(){
         if(activeRound!==current||round.index!==index||round.finished)return;
         if(end)round.finished=true;
@@ -286,7 +312,8 @@
         else{
           const next=root.querySelector('#exam-next');
           next.addEventListener('click',advance);
-          next.focus();
+          next.focus({preventScroll:true});
+          next.scrollIntoView?.({block:'nearest',behavior:'instant'});
         }
         return;
       }
@@ -396,11 +423,13 @@
         render(`<section class="exam-quick">${back(level)}
           <header class="exam-title"><h1 tabindex="-1">Đúng ${correct}/${round.base} câu</h1></header>
           ${wrong.length?`<button class="exam-primary" id="quick-retry" type="button">Ôn lại ${wrong.length} từ sai →</button>`:''}
-          <button class="${wrong.length?'exam-secondary':'exam-primary'}" type="button" id="exam-again">Làm thêm 5 câu →</button>
+          ${sizePicker()}
+          <button class="${wrong.length?'exam-secondary':'exam-primary'}" type="button" id="exam-again">Làm thêm ${size} câu →</button>
           ${wrong.map(p=>{
             const w=V.byId.get(p.id);
             return `<p class="quick-missed">${wordLine(w)} · ${esc(w.frames[p.frame].meaning)}</p>`;
           }).join('')}</section>`,true);
+        bindSize(level);
         root.querySelector('#exam-again').addEventListener('click',()=>start(level,'quick',true));
         root.querySelector('#quick-retry')?.addEventListener('click',()=>start(level,'quick',true,
           wrong.map(p=>({...p,frame:1-p.frame,retry:true}))));

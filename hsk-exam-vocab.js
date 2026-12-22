@@ -158,7 +158,8 @@
     return order;
   }
 
-  function plan(entries,mode,state,seed=Date.now()){
+  const sizes=[5,10,20,50];
+  function plan(entries,mode,state,seed=Date.now(),size=5){
     const pending=entries.filter(w=>state.mistakes.has(w.id))
       .sort((a,b)=>state.mistakes.get(a.id).at-state.mistakes.get(b.id).at);
     const repeat=w=>{
@@ -167,11 +168,13 @@
     };
     if(mode==='repair')return pending.slice(0,12).map(repeat);
     if(mode==='quick'){
+      if(!sizes.includes(size))size=5;
       const pool=shuffle(entries,seed);
       const fresh=mixLevels(pool.filter(w=>!state.seen.has(w.id)));
       const review=pool.filter(w=>state.seen.has(w.id)&&!state.mistakes.has(w.id))
         .sort((a,b)=>(state.latest.get(a.id)?.at||0)-(state.latest.get(b.id)?.at||0));
-      const selected=[...pending.slice(0,1),...fresh,...pending.slice(1),...review].slice(0,5);
+      const mistakes=size/5;
+      const selected=[...pending.slice(0,mistakes),...fresh,...pending.slice(mistakes),...review].slice(0,size);
       return shuffle(selected,seed+771).map(w=>({
         id:w.id,kind:'quick',frame:state.latest.get(w.id)?.frame===0?1:0
       }));
@@ -284,18 +287,31 @@
     };
   }
 
+  // Knowledge drafts are capped at 5,000 characters. Save only choice IDs
+  // for long quizzes and reconstruct the grades on resume.
+  function serialize(round){
+    if(round.mode!=='quick'||round.base<=5)return JSON.stringify(round);
+    const {answers,...rest}=round;
+    return JSON.stringify({...rest,picks:answers.map(a=>a.input)});
+  }
+
   function restore(text,entries,mode){
     if(!text)return null;
     try{
       const round=JSON.parse(text);
       const hasId=new Set(entries.map(w=>w.id));
+      if(mode==='quick'&&Array.isArray(round.picks)){
+        if(round.picks.length>50||round.picks.some(id=>!hasId.has(id)))return null;
+        round.answers=round.picks.map((input,i)=>({input,...grade(round.items[i],input)}));
+        delete round.picks;
+      }
       if(round.mode!==mode||!Number.isSafeInteger(round.seed)||!Array.isArray(round.items)
-        ||round.items.length<1||round.items.length>24||!Number.isInteger(round.base)
-        ||round.base<1||round.base>12||round.base>round.items.length
+        ||round.items.length<1||round.items.length>(mode==='quick'?50:24)||!Number.isInteger(round.base)
+        ||round.base<1||round.base>(mode==='quick'?50:12)||round.base>round.items.length
         ||!Number.isInteger(round.index)||round.index<0||round.index>=round.items.length
         ||!Array.isArray(round.answers)||round.answers.length<round.index||round.answers.length>round.index+1)return null;
       if(!round.items.every(p=>hasId.has(p?.id)&&kinds.includes(p.kind)&&(p.frame===0||p.frame===1)))return null;
-      if(mode==='quick'&&(round.items.length>5||round.base!==round.items.length||round.items.some(p=>p.kind!=='quick')))return null;
+      if(mode==='quick'&&(round.base!==round.items.length||round.items.some(p=>p.kind!=='quick')))return null;
       if(!round.answers.every(a=>typeof a?.input==='string'&&typeof a.ok==='boolean'&&typeof a.reason==='string'))return null;
       return round;
     }catch{
@@ -303,5 +319,5 @@
     }
   }
 
-  window.HAN_EXAM_VOCAB={themes,modes,byId,confusions,key,scope,match,full,progress,plan,retry,question,grade,event,restore};
+  window.HAN_EXAM_VOCAB={themes,modes,sizes,byId,confusions,key,scope,match,full,progress,plan,retry,question,grade,event,serialize,restore};
 })();
