@@ -21,18 +21,41 @@
     const state=()=>host.db().knowledge;
     const url=(level='all',view='')=>'#exam-vocab'+(level==='all'&&!view?'':'/'+level+(view?'/'+view:''));
     const sizeKey='han-exam-quick-size';
+    const directionKey='han-exam-quick-direction';
+    let direction='forward';
     let size=5;
     try{
       const stored=Number(window.localStorage.getItem(sizeKey));
       if(V.sizes.includes(stored))size=stored;
+      const savedDirection=window.localStorage.getItem(directionKey);
+      if(Object.hasOwn(V.directions,savedDirection))direction=savedDirection;
     }catch{}
-    const slot=(level,mode)=>'exam-vocab:draft:'+level+':'+mode+(mode==='quick'&&size!==5?':'+size:'');
-    function sizePicker(){
-      return `<div class="quick-size" role="group" aria-label="Số câu mỗi lượt">
+    const slot=(level,mode)=>'exam-vocab:draft:'+level+':'+mode
+      +(mode==='quick'&&size!==5?':'+size:'')
+      +(mode==='quick'&&direction!=='forward'?':'+direction:'');
+    function setDirection(value){
+      direction=value;
+      try{window.localStorage.setItem(directionKey,direction);}catch{}
+    }
+    function quickSettings(){
+      return `<div class="quick-size quick-direction" role="group" aria-label="Chiều trắc nghiệm">
+        ${Object.entries(V.directions).map(([id,label])=>`<button type="button" id="quick-direction-${id}" aria-pressed="${id===direction}">${label}</button>`).join('')}
+      </div><div class="quick-size" role="group" aria-label="Số câu mỗi lượt">
         ${V.sizes.map(n=>`<button type="button" id="quick-size-${n}" aria-pressed="${n===size}">${n} câu</button>`).join('')}
       </div>`;
     }
-    function bindSize(level,onDashboard=false){
+    function bindSettings(level,onDashboard=false){
+      for(const id of Object.keys(V.directions)){
+        root.querySelector('#quick-direction-'+id)?.addEventListener('click',()=>{
+          if(id===direction)return;
+          setDirection(id);
+          if(onDashboard)dashboard(level);
+          else{
+            if(window.location)window.history.replaceState(null,'',url(level,'quick')+'/'+direction);
+            start(level,'quick');
+          }
+        });
+      }
       for(const n of V.sizes){
         root.querySelector('#quick-size-'+n)?.addEventListener('click',()=>{
           if(n===size)return;
@@ -84,8 +107,8 @@
         ${tabs(level)}
         <section class="exam-start" aria-labelledby="exam-start-title">
           <div><h2 id="exam-start-title">Trắc nghiệm nhanh</h2>
-          <p>Nhìn chữ Hán, chọn nghĩa tiếng Việt. Đúng thì tự qua câu.</p>
-          ${sizePicker()}
+          <p>${{forward:'Nhìn chữ Hán, chọn nghĩa tiếng Việt.',reverse:'Nhìn nghĩa tiếng Việt, chọn chữ Hán.',mixed:'Mỗi lượt có cả câu chọn nghĩa và câu chọn chữ Hán.'}[direction]}</p>
+          ${quickSettings()}
           ${activityLink(level,'quick',resume?`Làm tiếp lượt đang dở · ${pending.index+1}/${pending.base} →`:`Bắt đầu ${size} câu →`,'exam-primary')}</div>
           <div class="exam-coverage">
             <label for="exam-coverage">Đã luyện <strong>${stats.seen.size}/${entries.length}</strong> mục</label>
@@ -98,7 +121,7 @@
           ${activityLink(level,'repair',`<strong>Làm lại từ sai <span aria-hidden="true">→</span></strong><small>${stats.mistakes.size?stats.mistakes.size+' mục cần sửa':'Xem lại những mục bị sai trong lượt luyện'}</small>`,'exam-menu-link')}
           <a href="${url(level,'words')}"><strong>Tra toàn bộ từ <span aria-hidden="true">→</span></strong><small>Tìm theo chữ, pinyin, nghĩa hoặc chủ đề</small></a>
         </div>${activityLink(level,'round','Luyện tổng hợp · 12 câu nghe, đọc và gõ chữ')}${source()}`,true);
-      bindSize(level,true);
+      bindSettings(level,true);
     }
 
     function wordLine(w){
@@ -226,7 +249,7 @@
         finished();
         return;
       }
-      const items=practice||V.plan(entries,mode,V.progress(state(),entries),Date.now(),size);
+      const items=practice||V.plan(entries,mode,V.progress(state(),entries),Date.now(),size,direction);
       if(!items.length){
         render(`${back(level)}<header class="exam-title"><h1 tabindex="-1">Chưa có từ cần sửa</h1>
           <p>Mục này sẽ hiện những từ bạn trả lời sai khi làm bài.</p></header>
@@ -279,26 +302,29 @@
       const {level,round}=current;
       const index=round.index;
       const end=index+1===round.base;
+      const reverse=q.kind==='reverse';
       const auto=justAnswered&&answer?.ok&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const choices=q.choices.map((c,i)=>{
         const right=answer&&c.value===q.id;
         const wrong=answer&&!answer.ok&&c.value===answer.input;
         return `<button type="button" data-exam-option="${esc(c.value)}" class="${right?'is-right':wrong?'is-wrong':''}" ${answer?'disabled':''}>
-          <b>${right?'✓':wrong?'✕':'ABCD'[i]}</b><span>${esc(c.label)}</span></button>`;
+          <b>${right?'✓':wrong?'✕':'ABCD'[i]}</b><span${reverse?' lang="zh-CN"':''}>${esc(c.label)}</span></button>`;
       }).join('');
       render(`<section class="exam-quick">
         <div class="quick-top">${back(level)}<span>${round.items[index].retry?'Ôn từ sai':level==='all'?'HSK 1–2':'HSK '+level} · ${index+1}/${round.base}</span></div>
-        ${round.items[index].retry?'':sizePicker()}
+        ${round.items[index].retry?'':quickSettings()}
         <progress class="exam-round-progress" value="${index+Number(!!answer)}" max="${round.base}" aria-label="Tiến độ"></progress>
-        <h1 tabindex="-1">Chọn nghĩa đúng</h1>
+        <h1 tabindex="-1">${reverse?'Chọn chữ Hán đúng':'Chọn nghĩa đúng'}</h1>
+        ${reverse?`<div class="quick-vn">${esc(q.prompt)}</div>
+        <p class="quick-hint">${esc(q.hint)}</p>`:`
         <div class="quick-word" lang="zh-CN">${esc(q.word.han)}</div>
-        <p class="exam-han" lang="zh-CN">${marked(q.word,q.frame)}</p>
-        <div class="exam-choices exam-meanings">${choices}</div>
-        ${answer?`<div role="status" class="quick-note"><strong>${answer.ok?'Đúng rồi':'Đáp án đúng'}</strong> · ${esc(q.word.py)} · ${esc(q.frame.meaning)}</div>
+        <p class="exam-han" lang="zh-CN">${marked(q.word,q.frame)}</p>`}
+        <div class="exam-choices ${reverse?'quick-hanzi':'exam-meanings'}">${choices}</div>
+        ${answer?`<div role="status" class="quick-note"><strong>${answer.ok?'Đúng rồi':'Đáp án đúng'}</strong> · ${reverse?`<span lang="zh-CN">${esc(q.word.han)}</span> `:''}${esc(q.word.py)} · ${esc(reverse?q.prompt:q.frame.meaning)}</div>
           ${auto?'':`<button class="exam-primary" id="exam-next" type="button">${end?'Xem kết quả':'Câu tiếp'} →</button>`}
-          ${!answer.ok?`<p class="exam-muted">${esc(q.frame.vn)}</p>`:''}`:''}
+          ${!answer.ok?(reverse?`<p class="exam-han" lang="zh-CN">${marked(q.word,q.frame)}</p>`:`<p class="exam-muted">${esc(q.frame.vn)}</p>`):''}`:''}
       </section>`,!answer);
-      bindSize(level);
+      bindSettings(level);
       function advance(){
         if(activeRound!==current||round.index!==index||round.finished)return;
         if(end)round.finished=true;
@@ -423,13 +449,13 @@
         render(`<section class="exam-quick">${back(level)}
           <header class="exam-title"><h1 tabindex="-1">Đúng ${correct}/${round.base} câu</h1></header>
           ${wrong.length?`<button class="exam-primary" id="quick-retry" type="button">Ôn lại ${wrong.length} từ sai →</button>`:''}
-          ${sizePicker()}
+          ${quickSettings()}
           <button class="${wrong.length?'exam-secondary':'exam-primary'}" type="button" id="exam-again">Làm thêm ${size} câu →</button>
           ${wrong.map(p=>{
             const w=V.byId.get(p.id);
             return `<p class="quick-missed">${wordLine(w)} · ${esc(w.frames[p.frame].meaning)}</p>`;
           }).join('')}</section>`,true);
-        bindSize(level);
+        bindSettings(level);
         root.querySelector('#exam-again').addEventListener('click',()=>start(level,'quick',true));
         root.querySelector('#quick-retry')?.addEventListener('click',()=>start(level,'quick',true,
           wrong.map(p=>({...p,frame:1-p.frame,retry:true}))));
@@ -465,7 +491,8 @@
 
     function route(parts){
       activeRound=null;
-      const [level='all',view='']=parts;
+      const [level='all',view='',requested]=parts;
+      if(view==='quick'&&Object.hasOwn(V.directions,requested))setDirection(requested);
       const selected=Object.hasOwn(levelNames,level)?level:'all';
       if(view==='words')catalogue(selected);
       else if(V.modes.includes(view))start(selected,view);

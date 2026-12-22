@@ -15,7 +15,7 @@
     patterns:'Từ nối và cách đặt câu'
   };
   const modes=['quick','round','repair','contrast'];
-  const kinds=['quick','cloze','meaning','han','pinyin','listen'];
+  const kinds=['quick','reverse','cloze','meaning','han','pinyin','listen'];
   const roundKinds=['cloze','meaning','cloze','han','cloze','cloze','meaning','cloze','pinyin','cloze','han','listen'];
   const contrastOrder=new Map([
     '272','270','116','117','30','332','333','324','389','451','373','370','49','111',
@@ -159,7 +159,8 @@
   }
 
   const sizes=[5,10,20,50];
-  function plan(entries,mode,state,seed=Date.now(),size=5){
+  const directions={forward:'Hán → Việt',reverse:'Việt → Hán',mixed:'Trộn cả hai'};
+  function plan(entries,mode,state,seed=Date.now(),size=5,direction='forward'){
     const pending=entries.filter(w=>state.mistakes.has(w.id))
       .sort((a,b)=>state.mistakes.get(a.id).at-state.mistakes.get(b.id).at);
     const repeat=w=>{
@@ -175,9 +176,15 @@
         .sort((a,b)=>(state.latest.get(a.id)?.at||0)-(state.latest.get(b.id)?.at||0));
       const mistakes=size/5;
       const selected=[...pending.slice(0,mistakes),...fresh,...pending.slice(mistakes),...review].slice(0,size);
-      return shuffle(selected,seed+771).map(w=>({
-        id:w.id,kind:'quick',frame:state.latest.get(w.id)?.frame===0?1:0
-      }));
+      // Each pair contains both directions in a randomly chosen order.
+      // Keep the kind on each item for interrupted rounds and mistake review.
+      let reverse=direction==='reverse';
+      return shuffle(selected,seed+771).map((w,i)=>{
+        if(direction==='mixed'){
+          reverse=i%2?!reverse:((Math.imul((seed+i)>>>0,2654435761)>>>16)%2===1);
+        }
+        return {id:w.id,kind:reverse?'reverse':'quick',frame:state.latest.get(w.id)?.frame===0?1:0};
+      });
     }
     const selected=mode==='contrast'?entries.filter(w=>confusions.has(w.id)):entries;
     const repairs=mode==='contrast'?[]:pending.slice(0,3);
@@ -225,6 +232,35 @@
     '239 256 258 264 265 266','243 492','244 245','257 471','272 286 491 294','280 282 283',
     '305 306','330 331','373 413','380 381','384 386','414 415','477 478','481 482','495 496','499 500'
   ].map(ids=>new Set(ids.split(' ')));
+  // A Vietnamese clue must not include a spelling or pronunciation hint.
+  const reverseGloss={
+    '206':'quá, rất','244':'Chủ nhật','245':'Chủ nhật','287':'lượng từ đếm một số con vật',
+    '332':'trợ từ nối cách thức với hành động','333':'trợ từ dẫn lời nhận xét sau động từ',
+    '351':'đã từng','367':'dạy','490':'trợ từ chỉ trạng thái đang tiếp diễn'
+  };
+  function reversePrompt(word,frame){
+    const prompt=reverseGloss[word.id]||frame.meaning.replace(/\s*\([^()]*\p{Script=Han}[^()]*\)/gu,'');
+    const hint=frame.vn.replace('“学校”','Trong tiếng Trung, “trường học”');
+    return {prompt,hint};
+  }
+  // Check the Chinese forms as well as the IDs: a distractor can be a
+  // valid translation through another sense of the same written word.
+  const reversePeers=[
+    ...overlaps.map(group=>Array.from(group,id=>byId.get(id).han)),
+    ...['给 让 送 帮 帮忙','打 打电话 电话','点 小时 时间','分 分钟','二 两','年 岁','班 课 教室',
+      '学 学习 读书 上学 上课','上班 工作','孩子 儿子 女儿 小孩儿','名字 姓名','生病 病','字 汉字',
+      '小朋友 小孩儿 孩子 男孩儿 女孩儿','女儿 女孩儿','儿子 男孩儿','家 家人','东西 事 事情',
+      '几 些 一些 有些','半 一半','上 上来 上去','下 下来 下去','回 回去 回来','去 走','出 出去 出来 出门',
+      '进 进去 进来','来 过来 到','快 快要 要','也 还','想 觉得','吃 饭','说 说话 告诉',
+      '爱 爱好 喜欢','有意思 好玩儿 好听','休息 睡觉 睡','时候 时间 时 点','车 车站','没关系 没事 不客气',
+      '人 位 名 个','的 地 得','非常 好 太 很 真 那么 这么','对 不错 好','才 就 只','一会儿 一下 一点儿',
+      '不要 不 别','好看 漂亮 好','那 那个 那些 那边 那里 那儿','这 这个 这些 这边 这里 这儿',
+      '哪 哪个 哪些 哪里 哪儿','那样 那么 这样 这么','大 高','开 打开 开始','多 几 多少','问 请问',
+      '学校 大学 小学 中学 高中','以后 后 后面','跟 和 一起','等 一会儿','比 离','到 在','了 已经 过',
+      '看 读 看见','站 车站','会 能 可以 可能 要','题 问题 事','午饭 饭 晚饭 早饭','茶 红茶 绿茶 奶茶',
+      '玩 玩儿 好玩儿','票 门票 机票','疼 病','几 一些 些','想 要 可能','在 住','走 走路 去',
+      '门 门口','听 听见','不 没有 没事','元 钱 块','外 外面 外边 外国'].map(line=>line.split(' '))
+  ].map(forms=>new Set(forms));
   function makeChoices(word,frame,frameIndex,kind,entries,seed){
     const answerLabel=w=>kind==='meaning'||kind==='quick'?(w.id===word.id?frame.meaning:w.meaning):w.han;
     const candidates=shuffle(entries,seed);
@@ -246,6 +282,8 @@
       if(labels.has(label)||candidate.han===word.han)continue;
       if(kind==='quick'&&chosen.some(w=>w.han===candidate.han||
         overlaps.some(group=>group.has(w.id)&&group.has(candidate.id))))continue;
+      if(kind==='reverse'&&chosen.some(w=>w.meaning===candidate.meaning||
+        reversePeers.some(group=>group.has(w.han)&&group.has(candidate.han))))continue;
       if(kind==='listen'&&soundKeys(candidate).some(sound=>sounds.has(sound)))continue;
       if(kind==='cloze'&&!clearPeers.has(candidate.id)&&!directPeers.has(candidate.id)&&excluded.has(candidate.id))continue;
       if(kind==='cloze'&&(candidate.han.includes(word.han)||word.han.includes(candidate.han)))continue;
@@ -262,6 +300,7 @@
     const frame=word.frames[item.frame];
     return {
       ...item,word,frame,sentence:full(word,frame),
+      ...(item.kind==='reverse'?reversePrompt(word,frame):{}),
       choices:item.kind==='han'||item.kind==='pinyin'?[]:makeChoices(word,frame,item.frame,item.kind,entries,seed)
     };
   }
@@ -279,7 +318,7 @@
   }
 
   function event(item,ok,input,helped){
-    const facet={quick:'meaning',cloze:'meaning',meaning:'meaning',han:'form',pinyin:'sound',listen:'listening'}[item.kind];
+    const facet={quick:'meaning',reverse:'form',cloze:'meaning',meaning:'meaning',han:'form',pinyin:'sound',listen:'listening'}[item.kind];
     return {
       kind:'attempt',facet,mode:item.kind==='listen'?'listen':'mixed',
       item:key(item.id)+':'+item.kind+':'+item.frame,targets:[key(item.id)],
@@ -311,7 +350,7 @@
         ||!Number.isInteger(round.index)||round.index<0||round.index>=round.items.length
         ||!Array.isArray(round.answers)||round.answers.length<round.index||round.answers.length>round.index+1)return null;
       if(!round.items.every(p=>hasId.has(p?.id)&&kinds.includes(p.kind)&&(p.frame===0||p.frame===1)))return null;
-      if(mode==='quick'&&(round.base!==round.items.length||round.items.some(p=>p.kind!=='quick')))return null;
+      if(mode==='quick'&&(round.base!==round.items.length||round.items.some(p=>!['quick','reverse'].includes(p.kind))))return null;
       if(!round.answers.every(a=>typeof a?.input==='string'&&typeof a.ok==='boolean'&&typeof a.reason==='string'))return null;
       return round;
     }catch{
@@ -319,5 +358,5 @@
     }
   }
 
-  window.HAN_EXAM_VOCAB={themes,modes,sizes,byId,confusions,key,scope,match,full,progress,plan,retry,question,grade,event,serialize,restore};
+  window.HAN_EXAM_VOCAB={themes,modes,sizes,directions,byId,confusions,key,scope,match,full,progress,plan,retry,question,grade,event,serialize,restore};
 })();

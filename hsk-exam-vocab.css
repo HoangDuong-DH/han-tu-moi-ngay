@@ -224,6 +224,10 @@
   cursor:pointer; font:650 clamp(.82rem,3.6vw,.94rem)/1.25 var(--sans);
 }
 .quick-size button[aria-pressed="true"] { color:white; border-color:var(--exam-ink); background:var(--exam-ink); }
+.quick-size.quick-direction { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:4px; }
+.quick-direction button[aria-pressed="true"] { color:var(--exam-ink); background:#d8e9dd; border-color:#58836a; }
+.quick-vn { text-align:center; font:700 clamp(1.3rem,5.8vw,1.7rem)/1.35 var(--sans); text-wrap:balance; }
+.quick-hint { text-align:center; font:400 1rem/1.5 var(--sans); margin:.5rem 0 .8rem; }
 .exam-title + .quick-size, #quick-retry + .quick-size { margin:1rem 0 .35rem; }
 .quick-top { display:flex; justify-content:space-between; align-items:center; font-size:.9rem; font-weight:650; }
 .exam-quick h1 { margin: .5rem 0; font: 650 1rem/1.35 var(--sans); text-align:center; }
@@ -233,6 +237,10 @@
 .exam-quick .exam-choices { grid-template-columns:1fr; gap:.4rem; }
 .exam-quick .exam-choices button { display:flex; align-items:center; gap:.7rem; padding:.5rem .8rem; min-height:49px; touch-action:manipulation; }
 .exam-quick .exam-choices b { display:grid; place-items:center; width:1.7rem; height:1.7rem; flex:none; background:#e9eee6; border-radius:50%; font-size:.85rem; }
+.exam-quick .quick-hanzi { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.exam-quick .quick-hanzi button { min-height:68px; padding:.4rem; gap:.25rem; font-family:var(--sans); }
+.quick-hanzi span { flex:1; font:500 clamp(1.32rem,6.25vw,1.8rem)/1.45 var(--han); }
+.quick-note [lang] { font-family:var(--han); font-size:1.2rem; }
 .exam-quick .is-wrong b { background:#93472c; color:white; }
 .exam-quick .is-right b { background:#306044; color:white; }
 .exam-quick > button { width:100%; min-height:48px; margin:.55rem 0 0; }
@@ -241,6 +249,7 @@
 .exam-quick #exam-next { scroll-margin-bottom:calc(78px + env(safe-area-inset-bottom,0px)); }
 @media(max-width:620px) and (max-height:780px) {
   .exam-quick .quick-size { margin-block:0 .45rem; }
+  .exam-quick .quick-direction { margin-bottom:4px; }
   .exam-quick .exam-round-progress { margin-bottom:.35rem; }
   .exam-quick h1 { margin:.3rem 0; }
   .exam-quick .exam-han { margin:.3rem 0 .45rem; }
