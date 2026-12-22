@@ -53,7 +53,7 @@
     function dashboard(level){
       const entries=V.scope(level);
       const stats=V.progress(state(),entries);
-      const pending=readRound(entries,level,'round');
+      const pending=readRound(entries,level,'quick');
       const resume=pending&&!pending.finished;
       const counts=level==='all'?'300 mục HSK 1 · 200 mục mới HSK 2':level==='1'?'300 mục HSK 1':'200 mục mới HSK 2 · 4 cách dùng mở rộng';
       render(`<a class="exam-back" href="#learn">← Học bài</a>
@@ -61,9 +61,9 @@
         <p>${counts}${level==='all'?' · 4 cách dùng mở rộng':''}</p></header>
         ${tabs(level)}
         <section class="exam-start" aria-labelledby="exam-start-title">
-          <div><h2 id="exam-start-title">Luyện tổng hợp</h2>
-          <p>12 câu mỗi lượt. Điền từ trong ngữ cảnh, gõ chữ Hán, viết pinyin và nghe. Từ trả lời sai trở lại cuối lượt trong một câu khác.</p>
-          ${activityLink(level,'round',resume?'Tiếp tục lượt đang làm →':'Bắt đầu 12 câu →','exam-primary')}</div>
+          <div><h2 id="exam-start-title">Trắc nghiệm nhanh</h2>
+          <p>Nhìn chữ Hán, chọn nghĩa tiếng Việt. Đúng thì tự qua câu.</p>
+          ${activityLink(level,'quick',resume?'Làm tiếp lượt đang dở →':'Bắt đầu 5 câu →','exam-primary')}</div>
           <div class="exam-coverage">
             <label for="exam-coverage">Đã luyện <strong>${stats.seen.size}/${entries.length}</strong> mục</label>
             <progress id="exam-coverage" value="${stats.seen.size}" max="${entries.length}"></progress>
@@ -74,7 +74,7 @@
           ${activityLink(level,'contrast','<strong>Từ dễ lẫn <span aria-hidden="true">→</span></strong><small>在／再, 会／能／可以 và những nhóm hay nhầm</small>','exam-menu-link')}
           ${activityLink(level,'repair',`<strong>Làm lại từ sai <span aria-hidden="true">→</span></strong><small>${stats.mistakes.size?stats.mistakes.size+' mục cần sửa':'Xem lại những mục bị sai trong lượt luyện'}</small>`,'exam-menu-link')}
           <a href="${url(level,'words')}"><strong>Tra toàn bộ từ <span aria-hidden="true">→</span></strong><small>Tìm theo chữ, pinyin, nghĩa hoặc chủ đề</small></a>
-        </div>${source()}`,true);
+        </div>${activityLink(level,'round','Luyện tổng hợp · 12 câu nghe, đọc và gõ chữ')}${source()}`,true);
     }
 
     function wordLine(w){
@@ -189,7 +189,7 @@
       host.save();
     }
 
-    function start(level,mode,newRound=false){
+    function start(level,mode,newRound=false,practice=null){
       const entries=V.scope(level);
       const previous=newRound?null:readRound(entries,level,mode);
       if(previous&&!previous.finished){
@@ -197,12 +197,12 @@
         showQuestion();
         return;
       }
-      if(previous?.finished){
+      if(previous?.finished&&mode!=='quick'){
         activeRound={round:previous,entries,level};
         finished();
         return;
       }
-      const items=V.plan(entries,mode,V.progress(state(),entries));
+      const items=practice||V.plan(entries,mode,V.progress(state(),entries));
       if(!items.length){
         render(`${back(level)}<header class="exam-title"><h1 tabindex="-1">Chưa có từ cần sửa</h1>
           <p>Mục này sẽ hiện những từ bạn trả lời sai khi làm bài.</p></header>
@@ -251,12 +251,64 @@
       </section>`;
     }
 
+    function quickQuestion(current,q,answer,justAnswered){
+      const {level,round}=current;
+      const index=round.index;
+      const end=index+1===round.base;
+      const auto=justAnswered&&answer?.ok&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const choices=q.choices.map((c,i)=>{
+        const right=answer&&c.value===q.id;
+        const wrong=answer&&!answer.ok&&c.value===answer.input;
+        return `<button type="button" data-exam-option="${esc(c.value)}" class="${right?'is-right':wrong?'is-wrong':''}" ${answer?'disabled':''}>
+          <b>${right?'✓':wrong?'✕':'ABCD'[i]}</b><span>${esc(c.label)}</span></button>`;
+      }).join('');
+      render(`<section class="exam-quick">
+        <div class="quick-top">${back(level)}<span>${level==='all'?'HSK 1–2':'HSK '+level} · ${index+1}/${round.base}</span></div>
+        <progress class="exam-round-progress" value="${index+Number(!!answer)}" max="${round.base}" aria-label="Tiến độ"></progress>
+        <h1 tabindex="-1">Chọn nghĩa đúng</h1>
+        <div class="quick-word" lang="zh-CN">${esc(q.word.han)}</div>
+        <p class="exam-han" lang="zh-CN">${marked(q.word,q.frame)}</p>
+        <div class="exam-choices exam-meanings">${choices}</div>
+        ${answer?`<div role="status" class="quick-note"><strong>${answer.ok?'Đúng rồi':'Đáp án đúng'}</strong> · ${esc(q.word.py)} · ${esc(q.frame.meaning)}</div>
+          ${auto?'':`<button class="exam-primary" id="exam-next" type="button">${end?'Xem kết quả':'Câu tiếp'} →</button>`}
+          ${!answer.ok?`<p class="exam-muted">${esc(q.frame.vn)}</p>`:''}`:''}
+      </section>`,!answer);
+      function advance(){
+        if(activeRound!==current||round.index!==index||round.finished)return;
+        if(end)round.finished=true;
+        else round.index++;
+        saveRound(round,level);
+        if(end)finished();
+        else showQuestion();
+      }
+      if(answer){
+        if(auto)window.setTimeout(advance,900);
+        else{
+          const next=root.querySelector('#exam-next');
+          next.addEventListener('click',advance);
+          next.focus();
+        }
+        return;
+      }
+      root.querySelectorAll('[data-exam-option]').forEach(button=>button.addEventListener('click',()=>{
+        if(current!==activeRound||round.index!==index||round.answers[index])return;
+        const input=button.dataset.examOption;
+        const result=V.grade(q,input);
+        round.answers.push({input,...result});
+        const item=round.items[index];
+        K.record(state(),V.event(item,result.ok,input,!!item.retry));
+        saveRound(round,level);
+        showQuestion(true);
+      }));
+    }
+
     function showQuestion(showFeedback=false){
       const current=activeRound;
       const {round,entries,level}=current;
       const item=round.items[round.index];
       const q=V.question(item,entries,round.seed+round.index*91);
       const answer=round.answers[round.index];
+      if(round.mode==='quick')return quickQuestion(current,q,answer,showFeedback);
       const choices=q.choices.map(choice=>{
         const correct=answer&&choice.value===q.id;
         const incorrect=answer&&!answer.ok&&choice.value===answer.input;
@@ -339,6 +391,21 @@
     function finished(){
       const {round,entries,level}=activeRound;
       const correct=round.answers.slice(0,round.base).filter(a=>a.ok).length;
+      if(round.mode==='quick'){
+        const wrong=round.items.filter((p,i)=>!round.answers[i].ok);
+        render(`<section class="exam-quick">${back(level)}
+          <header class="exam-title"><h1 tabindex="-1">Đúng ${correct}/${round.base} câu</h1></header>
+          ${wrong.length?`<button class="exam-primary" id="quick-retry" type="button">Ôn lại ${wrong.length} từ sai →</button>`:''}
+          <button class="${wrong.length?'exam-secondary':'exam-primary'}" type="button" id="exam-again">Làm thêm 5 câu →</button>
+          ${wrong.map(p=>{
+            const w=V.byId.get(p.id);
+            return `<p class="quick-missed">${wordLine(w)} · ${esc(w.frames[p.frame].meaning)}</p>`;
+          }).join('')}</section>`,true);
+        root.querySelector('#exam-again').addEventListener('click',()=>start(level,'quick',true));
+        root.querySelector('#quick-retry')?.addEventListener('click',()=>start(level,'quick',true,
+          wrong.map(p=>({...p,frame:1-p.frame,retry:true}))));
+        return;
+      }
       const revised=round.answers.slice(round.base).filter(a=>a.ok).length;
       const retried=round.items.length-round.base;
       const after=V.progress(state(),entries);

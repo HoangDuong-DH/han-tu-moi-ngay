@@ -14,8 +14,8 @@
     weather:'Thời tiết',
     patterns:'Từ nối và cách đặt câu'
   };
-  const modes=['round','repair','contrast'];
-  const kinds=['cloze','meaning','han','pinyin','listen'];
+  const modes=['quick','round','repair','contrast'];
+  const kinds=['quick','cloze','meaning','han','pinyin','listen'];
   const roundKinds=['cloze','meaning','cloze','han','cloze','cloze','meaning','cloze','pinyin','cloze','han','listen'];
   const contrastOrder=new Map([
     '272','270','116','117','30','332','333','324','389','451','373','370','49','111',
@@ -158,7 +158,7 @@
     return order;
   }
 
-  function plan(entries,mode,state){
+  function plan(entries,mode,state,seed=Date.now()){
     const pending=entries.filter(w=>state.mistakes.has(w.id))
       .sort((a,b)=>state.mistakes.get(a.id).at-state.mistakes.get(b.id).at);
     const repeat=w=>{
@@ -166,6 +166,16 @@
       return {id:w.id,kind:'cloze',frame:previous?.frame===0?1:0};
     };
     if(mode==='repair')return pending.slice(0,12).map(repeat);
+    if(mode==='quick'){
+      const pool=shuffle(entries,seed);
+      const fresh=mixLevels(pool.filter(w=>!state.seen.has(w.id)));
+      const review=pool.filter(w=>state.seen.has(w.id)&&!state.mistakes.has(w.id))
+        .sort((a,b)=>(state.latest.get(a.id)?.at||0)-(state.latest.get(b.id)?.at||0));
+      const selected=[...pending.slice(0,1),...fresh,...pending.slice(1),...review].slice(0,5);
+      return shuffle(selected,seed+771).map(w=>({
+        id:w.id,kind:'quick',frame:state.latest.get(w.id)?.frame===0?1:0
+      }));
+    }
     const selected=mode==='contrast'?entries.filter(w=>confusions.has(w.id)):entries;
     const repairs=mode==='contrast'?[]:pending.slice(0,3);
     const reserved=new Set(repairs.map(w=>w.id));
@@ -202,8 +212,18 @@
   const retry=p=>({id:p.id,kind:'cloze',frame:p.frame===0?1:0,retry:true});
   const soundKeys=w=>w.py.split('/').map(p=>E.pyKey(p));
 
+  // Avoid asking learners to distinguish overlapping Vietnamese translations.
+  const overlaps=[
+    '1 225','4 301','13 122','15 311','20 22 346','29 106 167','34 189','39 174','42 43 99 179 247 249',
+    '47 85','50 125','51 339','54 79 206 285 71-extra','57 385','67 352','68 235 461','69 290','73 158',
+    '75 480','76 172 207','78 345','80 356','82 102 145 382','88 101','97 329','104 60 404 454',
+    '105 268','110 390','120 121','133 134','137 139 140','146 150 156','163 419','175 426','178 275',
+    '185 186 431','187 432','194 195','196 197','212 213 447','220 442','226 459','230 267','233 252 455',
+    '239 256 258 264 265 266','243 492','244 245','257 471','272 286 491 294','280 282 283',
+    '305 306','330 331','373 413','380 381','384 386','414 415','477 478','481 482','495 496','499 500'
+  ].map(ids=>new Set(ids.split(' ')));
   function makeChoices(word,frame,frameIndex,kind,entries,seed){
-    const answerLabel=w=>kind==='meaning'?(w.id===word.id?frame.meaning:w.meaning):w.han;
+    const answerLabel=w=>kind==='meaning'||kind==='quick'?(w.id===word.id?frame.meaning:w.meaning):w.han;
     const candidates=shuffle(entries,seed);
     const related=confusions.get(word.id)||[];
     const clearPeers=new Set(related.filter(g=>g.canTest).flatMap(g=>g.ids));
@@ -221,6 +241,8 @@
     for(const candidate of ordered){
       const label=answerLabel(candidate);
       if(labels.has(label)||candidate.han===word.han)continue;
+      if(kind==='quick'&&chosen.some(w=>w.han===candidate.han||
+        overlaps.some(group=>group.has(w.id)&&group.has(candidate.id))))continue;
       if(kind==='listen'&&soundKeys(candidate).some(sound=>sounds.has(sound)))continue;
       if(kind==='cloze'&&!clearPeers.has(candidate.id)&&!directPeers.has(candidate.id)&&excluded.has(candidate.id))continue;
       if(kind==='cloze'&&(candidate.han.includes(word.han)||word.han.includes(candidate.han)))continue;
@@ -254,7 +276,7 @@
   }
 
   function event(item,ok,input,helped){
-    const facet={cloze:'meaning',meaning:'meaning',han:'form',pinyin:'sound',listen:'listening'}[item.kind];
+    const facet={quick:'meaning',cloze:'meaning',meaning:'meaning',han:'form',pinyin:'sound',listen:'listening'}[item.kind];
     return {
       kind:'attempt',facet,mode:item.kind==='listen'?'listen':'mixed',
       item:key(item.id)+':'+item.kind+':'+item.frame,targets:[key(item.id)],
@@ -273,6 +295,7 @@
         ||!Number.isInteger(round.index)||round.index<0||round.index>=round.items.length
         ||!Array.isArray(round.answers)||round.answers.length<round.index||round.answers.length>round.index+1)return null;
       if(!round.items.every(p=>hasId.has(p?.id)&&kinds.includes(p.kind)&&(p.frame===0||p.frame===1)))return null;
+      if(mode==='quick'&&(round.items.length>5||round.base!==round.items.length||round.items.some(p=>p.kind!=='quick')))return null;
       if(!round.answers.every(a=>typeof a?.input==='string'&&typeof a.ok==='boolean'&&typeof a.reason==='string'))return null;
       return round;
     }catch{

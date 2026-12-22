@@ -215,3 +215,18 @@
   .exam-levels a { font-size: .88rem; padding-inline: .62rem; }
   .exam-meanings { grid-template-columns: 1fr; }
 }
+
+.exam-quick { max-width: 32rem; margin: 0 auto; color: var(--exam-ink); }
+.quick-top { display:flex; justify-content:space-between; align-items:center; font-size:.9rem; font-weight:650; }
+.exam-quick h1 { margin: .5rem 0; font: 650 1rem/1.35 var(--sans); text-align:center; }
+.exam-quick .exam-title h1 { font-size:1.65rem; margin:1.4rem 0; }
+.quick-word { font: 600 clamp(2.6rem,12vw,3.6rem)/1.3 var(--han); text-align:center; }
+.exam-quick .exam-han { font-size:1.1rem; line-height:1.65; text-align:center; margin:.5rem 0 1rem; }
+.exam-quick .exam-choices { grid-template-columns:1fr; gap:.4rem; }
+.exam-quick .exam-choices button { display:flex; align-items:center; gap:.7rem; padding:.5rem .8rem; min-height:49px; touch-action:manipulation; }
+.exam-quick .exam-choices b { display:grid; place-items:center; width:1.7rem; height:1.7rem; flex:none; background:#e9eee6; border-radius:50%; font-size:.85rem; }
+.exam-quick .is-wrong b { background:#93472c; color:white; }
+.exam-quick .is-right b { background:#306044; color:white; }
+.exam-quick > button { width:100%; min-height:48px; margin:.55rem 0 0; }
+.quick-note { line-height:1.5; text-align:center; font-size:1rem; }
+.quick-missed { border-bottom:1px solid var(--exam-line); padding:.55rem 0; margin:0; }
